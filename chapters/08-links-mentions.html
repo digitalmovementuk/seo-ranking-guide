@@ -58,14 +58,13 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <header class="doc"><h1>08 Links and mentions</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 08-links-mentions.md</p></header>
 <h2 id="in-plain-words">In plain words</h2>
 <p>Links from other sites still count. Google documents PageRank as part of its core ranking systems today, and the 2025 court record describes it as a measure of distance from known good sources. Studies show the link-ranking connection is weaker than in 2019, and third-party "authority" scores are not Google signals. Bought, swapped or automated links break Google's spam policies unless they are marked as paid. Mentions without a link and press coverage are documented only in general terms, so treat them as likely helpful, not proven ranking levers.</p>
-<p>How to read the grades: [G] Google documentation, <a href="patent">G</a> a Google patent, [LEAK] the 2024 Content Warehouse API leak, [T] court record, [S] named study, [V] vendor or analyst claim, [DM] house rule. A patent proves Google filed an idea, not that Google uses it. Court page numbers for S-R2-001 are court-filing (ECF) page numbers; a page check is still open. Quotes from S-R2-012 were served in Italian; the English wording here is our own translation.</p>
+<p>How to read the grades: [G] Google documentation, [PAT] a Google patent, [LEAK] the 2024 Content Warehouse API leak, [T] court record, [S] named study, [V] vendor or analyst claim, [P] practitioner guidance. A patent proves Google filed an idea, not that Google uses it. Court page numbers for S-R2-001 are court-filing (ECF) page numbers; a page check is still open. Quotes from S-R2-012 were served in Italian; the English wording here is our own translation.</p>
 <h3 id="c08-001-pagerank-is-still-a-core-ranking-system">C08-001 PageRank is still a core ranking system</h3>
 <ul>
 <li><strong>What it is:</strong> Google's link-based score, first used at launch and still in use.</li>
 <li><strong>Mechanism:</strong> Google lists PageRank as "one of our core ranking systems used when Google first launched" [G] (C08-001.1; S-R2-011). "How PageRank works has evolved a lot since then, and it continues to be part of our core ranking systems." [G] (C08-001.2; S-R2-011). The court found that "a key quality signal is PageRank, which captures a web page’s quality and authoritativeness based on the frequency and importance of the links connecting to it" [T] (C08-001.3; S-R2-001, ECF p.147). Google says one factor among many is whether other prominent websites link to or refer to the content, which is generally a good sign the information is trustworthy [G] (C08-001.4; S-R2-012, own translation). The 2025 remedies opinion describes PageRank as one of Google's quality signals [T] (C08-001.5; S-R2-026). Interview notes with Google engineer H.J. Kim, shown at trial, list PageRank among Google's signals and say most signals are hand-crafted so that Google knows what to fix when something breaks [T] (C08-001.6; S-R2-025).</li>
 <li><strong>Strength:</strong> confirmed.</li>
 <li><strong>What good looks like:</strong> Relevant, trusted sites link to your important pages. Internal links pass that value on to the pages that matter.</li>
-<li><strong>How to measure:</strong> House checks D8.1 and D23 (rough comparison with page-one competitors).</li>
 <li><strong>How to act:</strong> seo_readiness</li>
 <li><strong>Myths and conflicts:</strong> Myth: "links no longer matter". Google documents PageRank as core today. Conflict to note: Google staff have said links matter less over time; a 2025 study finds lower but still positive correlations (C08-003). The 2024–25 court record also treats PageRank as a live signal (C08-001.5, C08-001.6).</li>
 <li><strong>Source ids:</strong> S-R2-011; S-R2-001; S-R2-012; S-R2-026; S-R2-025</li>
@@ -77,7 +76,7 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> The court quotes a Google exhibit describing PageRank as a "single signal relating to distance from a known good source, and it is used as an input to the Quality score" [T] (C08-002.1; S-R2-001, ECF p.147, exhibit PXR0356). The leak records trustedTotal, the "Total number of trusted sources for this URL", in its anchor spam data [LEAK] (C08-002.2; S-R2-008). A leak analyst reports that each document carries "its homepage PageRank (the Nearest Seed version)" [LEAK] (C08-002.3; S-R2-007).</li>
 <li><strong>Strength:</strong> likely (distance from good sources is in the court record; the seed list is unknown).</li>
 <li><strong>What good looks like:</strong> Links from sites near the trusted centre of your field, such as associations, universities, public bodies and established trade media, rather than many links from unknown sites.</li>
-<li><strong>How to measure:</strong> No house check id; D8.1 counts domains, not trust.</li>
+<li><strong>How to measure:</strong> D8.1 counts domains, not trust.</li>
 <li><strong>How to act:</strong> seo_readiness</li>
 <li><strong>Myths and conflicts:</strong> Myth: link volume beats link source. The court wording points to distance from good sources, not counts.</li>
 <li><strong>Source ids:</strong> S-R2-001; S-R2-008; S-R2-007</li>
@@ -89,9 +88,8 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> A 2025 study of one million results pages found Spearman correlations with top-20 positions of 0.255 for referring domains, 0.248 for backlinks and 0.131 for the vendor's own Domain Rating [S] (C08-003.1; S-R2-019). The same study found the 2019 correlations were higher (0.29 for referring domains) [S] (C08-003.2; S-R2-019). Links correlated better for searches with higher search volumes, at .33 for local queries, and more for informational content [S] (C08-003.3; S-R2-019). The leak lists siteLinkIn, the "Average value of the site_link_in for pages in the sitechunk" [LEAK] (C08-003.4; S-R2-009).</li>
 <li><strong>Strength:</strong> likely (consistent positive correlation; correlation is not cause).</li>
 <li><strong>What good looks like:</strong> A steady rise in unique, relevant linking sites, measured against the page-one competitors for each term.</li>
-<li><strong>How to measure:</strong> House checks D8.1 and D23.</li>
 <li><strong>How to act:</strong> seo_readiness</li>
-<li><strong>Myths and conflicts:</strong> Conflict with house rule D8.1, which sets a referring-domain ratio of at least 0.5 from a 2020 study [DM] (C08-003.5); the 2025 study shows weaker correlations, and the leak does not tie siteAuthority to domain counts. Conflict with Google statements that links matter less (reported in S-R2-019).</li>
+<li><strong>Myths and conflicts:</strong> Conflict with practitioner rule, which sets a referring-domain ratio of at least 0.5 from a 2020 study [P] (C08-003.5); the 2025 study shows weaker correlations, and the leak does not tie siteAuthority to domain counts. Conflict with Google statements that links matter less (reported in S-R2-019).</li>
 <li><strong>Source ids:</strong> S-R2-019; S-R2-009</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -101,7 +99,7 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> Google uses links as a relevance signal and uses link text to understand the target page [G] (C08-004.1; S-R2-010). The leak lists anchorMismatchDemotion, "converted from QualityBoost.mismatched.boost" [LEAK] (C08-004.2; S-R2-004). A leak analyst reads it as: "When the link does not match the target site it’s linking to, the link is demoted on the calculations." [V] (C08-004.3; S-R2-007). Google's spam policy counts "links with optimized anchor text in articles, guest posts, or press releases distributed on other sites" as link spam [G] (C08-004.4; S-R1-002).</li>
 <li><strong>Strength:</strong> likely.</li>
 <li><strong>What good looks like:</strong> Natural link text: brand name, web address or a description that fits the target page. No campaigns of exact-match keyword links.</li>
-<li><strong>How to measure:</strong> House check D6.4 (internal links); no check for external links.</li>
+<li><strong>How to measure:</strong> ; no check for external links.</li>
 <li><strong>How to act:</strong> seo-page-qa-gate</li>
 <li><strong>Myths and conflicts:</strong> Myth: more exact-match keyword links always help. Google names optimized link text in placed articles as spam.</li>
 <li><strong>Source ids:</strong> S-R2-010; S-R2-004; S-R2-007; S-R1-002</li>
@@ -113,7 +111,7 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "Link spam is the practice of creating links to or from a site primarily for the purpose of manipulating search rankings." [G] (C08-005.1; S-R1-002). Google's examples include buying or selling links, excessive link exchanges, automated link building, widget links and low-quality directory links [G] (C08-005.2; S-R1-002). Penguin "was a system designed to combat link spam" and is now part of core ranking; SpamBrain also targets spam [G] (C08-005.3; S-R2-011). The leak records phraseDays, "Over how many days 80% of these phrases were discovered", and spamPenalty, a "Combined penalty for anchor demotion" [LEAK] (C08-005.4; S-R2-008). A leak analyst concludes that Google can measure the speed at which spam link text appears [V] (C08-005.5; S-R2-007).</li>
 <li><strong>Strength:</strong> confirmed.</li>
 <li><strong>What good looks like:</strong> No bought, swapped or automated links that pass ranking credit; no sudden bursts of keyword link text.</li>
-<li><strong>How to measure:</strong> No house check id; the house checklist puts link building out of scope (section 15).</li>
+<li><strong>How to measure:</strong> the practitioner checklist puts link building out of scope (section 15).</li>
 <li><strong>How to act:</strong> seo-page-qa-gate</li>
 <li><strong>Myths and conflicts:</strong> Myth: "Google cannot detect bought links". The policy, Penguin in core and the leaked anchor-spam fields all point the other way. Policy detail and recovery sit in R1 chapter 13.</li>
 <li><strong>Source ids:</strong> S-R1-002; S-R2-011; S-R2-008; S-R2-007</li>
@@ -125,7 +123,6 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> Google says: "If you were paid in some way for the link, qualify these links with" <code>sponsored</code> or <code>nofollow</code> [G] (C08-006.1; S-R2-010). Google advises using <code>nofollow</code> "only when you don't trust the source, and not for every external link on your site." [G] (C08-006.2; S-R2-010). Google says paid links for advertising are not a policy breach as long as they carry <code>rel="nofollow"</code> or <code>rel="sponsored"</code> [G] (C08-006.3; S-R1-002). User-added links, such as comments, should carry <code>ugc</code> [G] (C08-006.4; S-R2-010).</li>
 <li><strong>Strength:</strong> confirmed.</li>
 <li><strong>What good looks like:</strong> Every paid, sponsored or affiliate link carries <code>sponsored</code> or <code>nofollow</code>; comment and forum links carry <code>ugc</code>; normal editorial links stay plain.</li>
-<li><strong>How to measure:</strong> No house check id.</li>
 <li><strong>How to act:</strong> seo-page-qa-gate</li>
 <li><strong>Myths and conflicts:</strong> Myth: put <code>nofollow</code> on all outgoing links to keep value. Google advises against it.</li>
 <li><strong>Source ids:</strong> S-R2-010; S-R1-002</li>
@@ -134,10 +131,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <h3 id="c08-007-reasonable-surfer-not-all-links-are-equal">C08-007 Reasonable surfer: not all links are equal</h3>
 <ul>
 <li><strong>What it is:</strong> The idea that a link likely to be clicked passes more value than a hidden one.</li>
-<li><strong>Mechanism:</strong> A Google patent describes a model "based on feature data relating to different features of a link from a linking document to a linked document and user behavior data relating to navigational actions associated with the link", used to assign rank <a href="patent">G</a> (C08-007.1; S-R2-016). The patent expired in March 2025 <a href="patent">G</a> (C08-007.2; S-R2-016). The court notes exhibits suggesting a popularity signal draws on "the number of anchors", a measure "used to promote well-linked documents" [T] (C08-007.3; S-R2-001, ECF p.147–148).</li>
+<li><strong>Mechanism:</strong> A Google patent describes a model "based on feature data relating to different features of a link from a linking document to a linked document and user behavior data relating to navigational actions associated with the link", used to assign rank [PAT] (C08-007.1; S-R2-016). The patent expired in March 2025 [PAT] (C08-007.2; S-R2-016). The court notes exhibits suggesting a popularity signal draws on "the number of anchors", a measure "used to promote well-linked documents" [T] (C08-007.3; S-R2-001, ECF p.147–148).</li>
 <li><strong>Strength:</strong> weak (patent; no Google statement of use).</li>
 <li><strong>What good looks like:</strong> Important links sit in the main content, are visible and clickable, and are not buried in footers or templates.</li>
-<li><strong>How to measure:</strong> No house check id.</li>
 <li><strong>How to act:</strong> seo-page-qa-gate</li>
 <li><strong>Myths and conflicts:</strong> None recorded. Note that Google's spam policy lists "widely distributed links in the footers or templates of various sites" as link spam (C08-007.4; S-R1-002) [G].</li>
 <li><strong>Source ids:</strong> S-R2-016; S-R2-001; S-R1-002</li>
@@ -149,7 +145,6 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> A leak analyst reports an attribute sourceType that "shows a loose relationship between the where a page is indexed and how valuable it is" [V] (C08-008.1; S-R2-007). The attribute text shown in that article says it records "the quality of the anchor's source page" and is "correlated with but not identical to the index tier of the source page" [LEAK] (C08-008.2; S-R2-007). The sourceType text, read first-hand in the leaked 0.4.0 source file released on 28 March 2024, says the field records the quality of the anchor's source page and is correlated with, but not identical to, the source page's index tier [LEAK] (C08-008.3; S-R2-023; S-R2-022).</li>
 <li><strong>Strength:</strong> weak.</li>
 <li><strong>What good looks like:</strong> Links from pages that are indexed, current and visited.</li>
-<li><strong>How to measure:</strong> No house check id.</li>
 <li><strong>How to act:</strong> seo_readiness</li>
 <li><strong>Myths and conflicts:</strong> None recorded. The attribute text, first taken from a screenshot in the analyst's article, is now confirmed in the leaked source file itself (C08-008.3).</li>
 <li><strong>Source ids:</strong> S-R2-007; S-R2-023; S-R2-022</li>
@@ -161,9 +156,8 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> Google says it considers whether other prominent websites link to or refer to the content [G] (C08-009.1; S-R2-012, own translation). In a 2025 study of 75,000 brands, branded web mentions correlated 0.664 with how often a brand appears in AI Overviews, against 0.218 for backlinks [S] (C08-009.2; S-R2-018). That study measures AI Overview visibility, not classic rankings, and says correlation is not causation [S] (C08-009.3; S-R2-018).</li>
 <li><strong>Strength:</strong> weak (for classic rankings); likely (for AI answer visibility, correlational).</li>
 <li><strong>What good looks like:</strong> Your brand is named on relevant third-party sites: trade press, associations, directories, partner pages, reviews.</li>
-<li><strong>How to measure:</strong> House checks O5.1 and AI4.5.</li>
 <li><strong>How to act:</strong> seo_readiness</li>
-<li><strong>Myths and conflicts:</strong> House check AI4.5 quotes a range of about 0.66 to 0.74 for mentions; the study read here gives 0.664, and the 0.74 figure was not found in it [DM] (C08-009.4). AI search detail sits in R3 chapter 14.</li>
+<li><strong>Myths and conflicts:</strong> quotes a range of about 0.66 to 0.74 for mentions; the study read here gives 0.664, and the 0.74 figure was not found in it [P] (C08-009.4). AI search detail sits in R3 chapter 14.</li>
 <li><strong>Source ids:</strong> S-R2-012; S-R2-018</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -173,21 +167,20 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> A leak analyst argues that fresh links from news sites make "digital PR cool again" [V] (C08-010.1; S-R2-007). Google's spam policy counts optimized link text in press releases distributed on other sites as link spam [G] (C08-010.2; S-R1-002). A 2025 study found that brands earn more links than other sites [S] (C08-010.3; S-R2-019).</li>
 <li><strong>Strength:</strong> weak.</li>
 <li><strong>What good looks like:</strong> Coverage earned with real news, data or expert comment; brand or plain link text; no paid followed links.</li>
-<li><strong>How to measure:</strong> House check D7.5 (third-party presence).</li>
 <li><strong>How to act:</strong> seo_readiness</li>
-<li><strong>Myths and conflicts:</strong> Myth: press-release distribution builds ranking links. Google names optimized links in distributed press releases as spam. The house checklist puts link building out of scope.</li>
+<li><strong>Myths and conflicts:</strong> Myth: press-release distribution builds ranking links. Google names optimized links in distributed press releases as spam. The practitioner checklist puts link building out of scope.</li>
 <li><strong>Source ids:</strong> S-R2-007; S-R1-002; S-R2-019</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
 <h3 id="c08-011-third-party-authority-scores-are-not-google-signals">C08-011 Third-party authority scores are not Google signals</h3>
 <ul>
 <li><strong>What it is:</strong> Vendor scores such as Domain Authority, Domain Rating and Authority Score.</li>
-<li><strong>Mechanism:</strong> Google says "Third-party tools don't have access to our internal ranking data." [G] (C08-011.1; S-R1-008). In the vendor's own 2025 study, its Domain Rating correlated only 0.131 with positions, below plain referring-domain counts [S] (C08-011.2; S-R2-019). The house checklist lists "DA/DR as a quality gate" as a myth and not a Google signal [DM] (C08-011.3).</li>
+<li><strong>Mechanism:</strong> Google says "Third-party tools don't have access to our internal ranking data." [G] (C08-011.1; S-R1-008). In the vendor's own 2025 study, its Domain Rating correlated only 0.131 with positions, below plain referring-domain counts [S] (C08-011.2; S-R2-019). The practitioner checklist lists "DA/DR as a quality gate" as a myth and not a Google signal [P] (C08-011.3).</li>
 <li><strong>Strength:</strong> myth.</li>
 <li><strong>What good looks like:</strong> Vendor scores used only to compare sites roughly, never as a pass or fail gate and never presented as a Google measure.</li>
-<li><strong>How to measure:</strong> House checklist Appendix A (myth list).</li>
+<li><strong>How to measure:</strong> Practitioner checklist Appendix A (myth list).</li>
 <li><strong>How to act:</strong> seo_readiness</li>
-<li><strong>Myths and conflicts:</strong> Conflict inside the house rules: the ranking-criteria playbook uses a vendor Authority Score (E25, E28) and a backlinks and authority gap (D23) as metrics; the checklist calls such scores a myth as a quality gate. Google's internal siteAuthority (C07-002) is a different thing.</li>
+<li><strong>Myths and conflicts:</strong> Conflict inside the practitioner rules: the ranking-criteria guidance uses a vendor Authority Score (E25, E28) and a backlinks and authority gap (D23) as metrics; the checklist calls such scores a myth as a quality gate. Google's internal siteAuthority (C07-002) is a different thing.</li>
 <li><strong>Source ids:</strong> S-R1-008; S-R2-019</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>

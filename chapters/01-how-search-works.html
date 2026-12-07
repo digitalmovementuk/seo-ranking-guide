@@ -58,17 +58,16 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <header class="doc"><h1>01 How search works now</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 01-how-search-works.md</p></header>
 <h2 id="in-plain-words">In plain words</h2>
 <p>Google ranks results with many automated systems that all aim at one thing: how useful a result is for the search. They read the meaning and intent behind a search, show fresher pages only where a search calls for them, and judge single pages while also using signals about the whole site. Core updates come several times a year, and a drop after one is not a penalty. All of this rests on Google's own pages; the weights stay secret, so nobody can give exact percentages. What to do: match each page to one clear need, keep it accurate, and judge any change over weeks, not days.</p>
-<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [DM] house rule (house QA checklist v2.1, house ranking-criteria playbook, house page-build rule register). Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
+<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [P] practitioner guidance. Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
 <h3 id="c01-001-many-ranking-systems-with-one-aim-usefulness">C01-001 Many ranking systems with one aim: usefulness</h3>
 <ul>
 <li><strong>What it is:</strong> Google does not run one ranking formula; it runs many systems that each judge a part of how useful a result is [G] (C01-001.1; S-R1-005).</li>
 <li><strong>Mechanism:</strong> Google says "All of our systems evaluate and rank information based on utility, which we define as how useful a result is for the query." [G] (C01-001.2; S-R1-003) It adds that "Our automated systems determine if a particular result or feature (like a map, a web result, or an AI Overview) makes sense to display, and where on the page it should appear, in terms of usefulness to the user." [G] (C01-001.3; S-R1-003) The ranking-systems guide lists the named systems (for example reviews, freshness, original content, spam detection) and says they work together [G] (C01-001.4; S-R1-005).</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Each page answers the need behind its main search better than the pages already ranking [DM] (C01-001.5; house QA checklist v2.1 C1.2).</li>
+<li><strong>What good looks like:</strong> Each page answers the need behind its main search better than the pages already ranking [P] (C01-001.5).</li>
 <li><strong>How to measure:</strong> Check the page against the systems Google names: is it original, fresh where needed, reliable and free of spam practices [G] (C01-001.6; S-R1-005).</li>
-<li><strong>QA check:</strong> C1.2; C1.3; C1.5 (house QA sources)</li>
-<li><strong>How to act:</strong> Before release, confirm that the page resolves the searcher's specific need, not just the topic [DM] (C01-001.7; house QA checklist v2.1 C1.3). Skill: seo-page-qa-gate.</li>
+<li><strong>How to act:</strong> Before release, confirm that the page resolves the searcher's specific need, not just the topic [P] (C01-001.7).</li>
 <li><strong>Myths and conflicts:</strong> Myth: there is one secret formula you can game. Google says "Google's automated systems are designed to use many different factors to rank great content." [G] (C01-001.8; S-R1-050) Related: C07-002, C10-004.</li>
 <li><strong>Source ids:</strong> S-R1-005; S-R1-003; S-R1-050</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -79,10 +78,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "RankBrain is an AI system that helps us understand how words are related to concepts." [G] (C01-002.2; S-R1-005) BERT "allows us to understand how combinations of words express different meanings and intent." [G] (C01-002.3; S-R1-005) "Neural matching is an AI system that Google uses to understand representations of concepts in queries and pages and match them to one another." [G] (C01-002.4; S-R1-005)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> The page matches the intent shown on the current results page for its main search [DM] (C01-002.5; house QA checklist v2.1 C1.2).</li>
-<li><strong>How to measure:</strong> List the follow-up questions a searcher would ask and check the page covers them [DM] (C01-002.6; house QA checklist v2.1 C2.21).</li>
-<li><strong>QA check:</strong> C1.2; C2.21 (house QA sources)</li>
-<li><strong>How to act:</strong> Give each page one need, and do not build near-duplicate pages for small wording changes [DM] (C01-002.7; house QA checklist v2.1 C2.22). Skill: seo-sitemap.</li>
+<li><strong>What good looks like:</strong> The page matches the intent shown on the current results page for its main search [P] (C01-002.5).</li>
+<li><strong>How to measure:</strong> List the follow-up questions a searcher would ask and check the page covers them [P] (C01-002.6).</li>
+<li><strong>How to act:</strong> Give each page one need, and do not build near-duplicate pages for small wording changes [P] (C01-002.7).</li>
 <li><strong>Myths and conflicts:</strong> Myth: a page must repeat the exact search phrase to rank. Google's language systems match concepts and meaning, not only exact strings [G] (C01-002.8; S-R1-005). Related: C04-005.</li>
 <li><strong>Source ids:</strong> S-R1-005</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -93,10 +91,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> Google has freshness systems "designed to show fresher content for queries where it would be expected." [G] (C01-003.2; S-R1-005) Its self-check asks "Are you changing the date of pages to make them seem fresh when the content has not substantially changed?" [G] (C01-003.3; S-R1-050)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Facts, prices and dates on the page are current, and the page shows when it was last changed [DM] (C01-003.4; house QA checklist v2.1 E1.16).</li>
-<li><strong>How to measure:</strong> The sitemap date changes only when the content really changes [DM] (C01-003.5; house QA checklist v2.1 T4.7).</li>
-<li><strong>QA check:</strong> E1.16; E1.17; E1.18; T4.7 (house QA sources)</li>
-<li><strong>How to act:</strong> Set a review rhythm for pages on fast-changing topics [DM] (C01-003.6; house QA checklist v2.1 E1.18). Skill: seo-page-qa-gate.</li>
+<li><strong>What good looks like:</strong> Facts, prices and dates on the page are current, and the page shows when it was last changed [P] (C01-003.4).</li>
+<li><strong>How to measure:</strong> The sitemap date changes only when the content really changes [P] (C01-003.5).</li>
+<li><strong>How to act:</strong> Set a review rhythm for pages on fast-changing topics [P] (C01-003.6).</li>
 <li><strong>Myths and conflicts:</strong> Myth: changing the date makes a page fresh. Google lists date changes without real content changes as a warning sign [G] (C01-003.7; S-R1-050). Related: C05-005.</li>
 <li><strong>Source ids:</strong> S-R1-005; S-R1-050</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -107,10 +104,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "Our ranking systems are designed to work on the page level, using a variety of signals and systems to understand how to rank individual pages." [G] (C01-004.2; S-R1-005) "Site-wide signals and classifiers are also used and contribute to our understanding of pages." [G] (C01-004.3; S-R1-005) "Having some good site-wide signals does not mean that all content from a site will always rank highly, just as having some poor site-wide signals does not mean all the content from a site will rank poorly." [G] (C01-004.4; S-R1-005)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> No thin or templated pages drag down the rest of the site [DM] (C01-004.5; house QA checklist v2.1 C1.8).</li>
-<li><strong>How to measure:</strong> Check the site for copied or near-copied pages [DM] (C01-004.6; house QA checklist v2.1 C1.10).</li>
-<li><strong>QA check:</strong> C1.8; C1.10 (house QA sources)</li>
-<li><strong>How to act:</strong> Improve weak pages first and treat removal as the last step [G] (C01-004.7; S-R1-004). Skill: seo-corpus-gate.</li>
+<li><strong>What good looks like:</strong> No thin or templated pages drag down the rest of the site [P] (C01-004.5).</li>
+<li><strong>How to measure:</strong> Check the site for copied or near-copied pages [P] (C01-004.6).</li>
+<li><strong>How to act:</strong> Improve weak pages first and treat removal as the last step [G] (C01-004.7; S-R1-004).</li>
 <li><strong>Myths and conflicts:</strong> Conflict inside Google's own guidance: "Deleting content is a last resort, and only to be considered if you think the content can't be salvaged." [G] (C01-004.8; S-R1-004) The same page also says "If that's the case for your site, then deleting the unhelpful content can help the good content on your site perform better." [G] (C01-004.9; S-R1-004) Related: C07-002, C07-006.</li>
 <li><strong>Source ids:</strong> S-R1-005; S-R1-004</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -123,8 +119,7 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Strength:</strong> confirmed</li>
 <li><strong>What good looks like:</strong> The site keeps working on real quality and does not make quick changes such as "like removing some page element because you heard it was bad for SEO" [G] (C01-005.6; S-R1-004).</li>
 <li><strong>How to measure:</strong> "We post about notable improvements to our systems on our list of ranking updates page; check it to see if there's anything that's applicable to your site." [G] (C01-005.7; S-R1-046)</li>
-<li><strong>QA check:</strong> none in the house QA sources</li>
-<li><strong>How to act:</strong> After a drop, compare the page with the pages that now rank and check how fully it covers the need [DM] (C01-005.8; house QA checklist v2.1 C1.5). Skill: seo-page-qa-gate.</li>
+<li><strong>How to act:</strong> After a drop, compare the page with the pages that now rank and check how fully it covers the need [P] (C01-005.8).</li>
 <li><strong>Myths and conflicts:</strong> Myth: a drop after a core update is a penalty. Google describes core updates as changes in how pages perform [G] (C01-005.9; S-R1-046), while a manual action is separate and comes with a notice: "If your site is affected by a manual action, we will notify you in the Manual actions report and in the Search Console message center." [G] (C01-005.10; S-R1-039) Related: C13-009.</li>
 <li><strong>Source ids:</strong> S-R1-004; S-R1-046; S-R1-040; S-R1-055; S-R1-039</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -135,10 +130,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "We measure the helpfulness of our results according to the criteria outlined in our Search Quality Rater Guidelines, which are published publicly for anyone to read, and we use the help of independent quality raters to assess how well our systems are working." [G] (C01-006.2; S-R1-003) "Search raters have no control over how pages rank." [G] (C01-006.3; S-R1-050) "Every change we make to Search is backed by measurements and evaluations on whether they improve utility for users." [G] (C01-006.4; S-R1-003) Google reports more than 700,000 experiments and more than 4,000 improvements in 2023 [G] (C01-006.5; S-R1-030). The English testing page confirms that Google ran over 700,000 experiments in 2023, leading to more than 4,000 improvements, and that it works with external Search Quality Raters on an ongoing basis [G] (C01-006.10; S-R1-057). The rater guidelines (edition of 11 September 2025) say no single rating can directly change how a page appears or where it ranks in Google Search [G] (C01-006.11; S-R1-060).</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> The page makes clear who is responsible for it, as raters are asked to check [DM] (C01-006.6; house QA checklist v2.1 E1.5).</li>
-<li><strong>How to measure:</strong> Check the page for easily verified factual errors [DM] (C01-006.7; house QA checklist v2.1 C1.6).</li>
-<li><strong>QA check:</strong> E1.5; C1.6 (house QA sources)</li>
-<li><strong>How to act:</strong> Collect the facts a rater would look for: who runs the site, who wrote the page, and why they can be trusted [DM] (C01-006.8; house QA checklist v2.1 E1.5). Skill: eeat-question-register.</li>
+<li><strong>What good looks like:</strong> The page makes clear who is responsible for it, as raters are asked to check [P] (C01-006.6).</li>
+<li><strong>How to measure:</strong> Check the page for easily verified factual errors [P] (C01-006.7).</li>
+<li><strong>How to act:</strong> Collect the facts a rater would look for: who runs the site, who wrote the page, and why they can be trusted [P] (C01-006.8).</li>
 <li><strong>Myths and conflicts:</strong> Myth: a rater can lower your ranking. Google says raters have no control over how pages rank [G] (C01-006.9; S-R1-050). The figures first came from the Italian copy of the testing page; the English page, read on 2026-12-06, confirms them (C01-006.10), and the rater guidelines themselves are now read (C01-006.11).</li>
 <li><strong>Source ids:</strong> S-R1-050; S-R1-003; S-R1-030; S-R1-057; S-R1-060</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -149,10 +143,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "Relevancy is determined by hundreds of factors, which could include information such as the user's location, language, and device (desktop or phone)." [G] (C01-007.2; S-R1-006) "Serving involves matching user queries with indexed pages and displaying the most relevant results, considering factors like user location and device." [G] (C01-007.3; S-R1-006)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Location pages carry real local substance, not swapped place names [DM] (C01-007.4; house QA checklist v2.1 C1.8).</li>
-<li><strong>How to measure:</strong> Language versions point to each other correctly [DM] (C01-007.5; house QA checklist v2.1 T4.3).</li>
-<li><strong>QA check:</strong> C1.8; C1.9; T4.3 (house QA sources)</li>
-<li><strong>How to act:</strong> Build a location page only where the place changes the answer, and never as a doorway [DM] (C01-007.6; house QA checklist v2.1 C1.9). Skill: geo-hub-matrix.</li>
+<li><strong>What good looks like:</strong> Location pages carry real local substance, not swapped place names [P] (C01-007.4).</li>
+<li><strong>How to measure:</strong> Language versions point to each other correctly [P] (C01-007.5).</li>
+<li><strong>How to act:</strong> Build a location page only where the place changes the answer, and never as a doorway [P] (C01-007.6).</li>
 <li><strong>Myths and conflicts:</strong> Conflict: location matters for ranking, but Google's spam policy names as doorway abuse "Having multiple domain names or pages targeted at specific regions or cities that funnel users to one" page [G] (C01-007.7; S-R1-002). Related: C11-001, C11-004, C13-005, C02-011, C17-007.</li>
 <li><strong>Source ids:</strong> S-R1-006; S-R1-002</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -165,8 +158,7 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Strength:</strong> confirmed</li>
 <li><strong>What good looks like:</strong> The team is "evaluating external SEO resources and tools to make sure they align with official Google Search guidance" [G] (C01-008.5; S-R1-008).</li>
 <li><strong>How to measure:</strong> Compare tool advice against Google's own documentation before acting on it [G] (C01-008.6; S-R1-008).</li>
-<li><strong>QA check:</strong> none in the house QA sources</li>
-<li><strong>How to act:</strong> Label every tool metric (authority scores, difficulty, traffic estimates) as an estimate in reports [G] (C01-008.7; S-R1-008). Skill: seo_readiness.</li>
+<li><strong>How to act:</strong> Label every tool metric (authority scores, difficulty, traffic estimates) as an estimate in reports [G] (C01-008.7; S-R1-008).</li>
 <li><strong>Myths and conflicts:</strong> Myth: a tool score is a Google measure. Google's guidance treats third-party tools as outside advice that must be checked against its documentation [G] (C01-008.8; S-R1-008). Related: C08-011.</li>
 <li><strong>Source ids:</strong> S-R1-008; S-R1-006</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>

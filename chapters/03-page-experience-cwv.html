@@ -58,17 +58,16 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <header class="doc"><h1>03 Page experience and Core Web Vitals</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 03-page-experience-cwv.md</p></header>
 <h2 id="in-plain-words">In plain words</h2>
 <p>Google has no single page-experience score; it looks at several aspects of how a page feels to use. Three Core Web Vitals measure loading speed, response to taps and clicks, and visual stability, each with a published threshold. Relevance still comes first: a slow page with the best answer can outrank a fast page with a weak one. Google is clear about what to measure, but it does not say how much page experience moves rankings, so effect sizes stay weak. What to do: get all three vitals to good for real phone visitors, and stop chasing a perfect lab score.</p>
-<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [DM] house rule (house QA checklist v2.1, house ranking-criteria playbook, house page-build rule register). Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
+<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [P] practitioner guidance. Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
 <h3 id="c03-001-no-single-page-experience-signal">C03-001 No single page-experience signal</h3>
 <ul>
 <li><strong>What it is:</strong> Page experience is a group of aspects (vitals, secure delivery, no intrusive pop-ups, mobile use), not one ranking signal [G] (C03-001.1; S-R1-013).</li>
 <li><strong>Mechanism:</strong> "There is no single signal." [G] (C03-001.2; S-R1-013) Good vitals line up with what Google wants: "This, along with other page experience aspects, aligns with what our core ranking systems seek to reward." [G] (C03-001.3; S-R1-014)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> The main content dominates the screen on first view [DM] (C03-001.4; house QA checklist v2.1 C1.17).</li>
-<li><strong>How to measure:</strong> Largest Contentful Paint is good at the 75th percentile for phone visitors [DM] (C03-001.5; house QA checklist v2.1 T3.1).</li>
-<li><strong>QA check:</strong> T3.1; T3.2; T3.3; T4.9; C1.17 (house QA sources)</li>
-<li><strong>How to act:</strong> Serve every page over HTTPS with no mixed content [DM] (C03-001.6; house QA checklist v2.1 T4.9). Skill: seo-page-qa-gate.</li>
+<li><strong>What good looks like:</strong> The main content dominates the screen on first view [P] (C03-001.4).</li>
+<li><strong>How to measure:</strong> Largest Contentful Paint is good at the 75th percentile for phone visitors [P] (C03-001.5).</li>
+<li><strong>How to act:</strong> Serve every page over HTTPS with no mixed content [P] (C03-001.6).</li>
 <li><strong>Myths and conflicts:</strong> Myth: Google computes a page-experience score. Google says there is no single signal [G] (C03-001.7; S-R1-013).</li>
 <li><strong>Source ids:</strong> S-R1-013; S-R1-014</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -79,10 +78,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "To provide a good user experience, strive to have LCP occur within the first 2.5 seconds of the page starting to load." [G] (C03-002.2; S-R1-014) "To provide a good user experience, strive to have an INP of less than 200 milliseconds." [G] (C03-002.3; S-R1-014) "To provide a good user experience, strive to have a CLS score of less than 0.1." [G] (C03-002.4; S-R1-014) For each, "a good threshold to measure is the 75th percentile of page loads, segmented across mobile and desktop devices." [G] (C03-002.5; S-R1-015)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> LCP, INP and CLS are all good at the 75th percentile [DM] (C03-002.6; house QA checklist v2.1 T3.1).</li>
+<li><strong>What good looks like:</strong> LCP, INP and CLS are all good at the 75th percentile [P] (C03-002.6).</li>
 <li><strong>How to measure:</strong> "Check the Core Web Vitals report in Search Console." [G] (C03-002.7; S-R1-014) "Tools that assess Core Web Vitals compliance should consider a page passing if it meets the recommended targets at the 75th percentile for all three of the Core Web Vitals metrics." [G] (C03-002.8; S-R1-015)</li>
-<li><strong>QA check:</strong> T3.1; T3.2; T3.3; T3.4; T3.5 (house QA sources)</li>
-<li><strong>How to act:</strong> Never lazy-load or block the largest element in the first screen [DM] (C03-002.9; house QA checklist v2.1 T3.4), and give every image a width and height [DM] (C03-002.10; house QA checklist v2.1 T3.5). Skill: seo-page-qa-gate.</li>
+<li><strong>How to act:</strong> Never lazy-load or block the largest element in the first screen [P] (C03-002.9), and give every image a width and height [P] (C03-002.10).</li>
 <li><strong>Myths and conflicts:</strong> No myth named; the thresholds are published and stable.</li>
 <li><strong>Source ids:</strong> S-R1-014; S-R1-015</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -93,10 +91,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "Google Search always seeks to show the most relevant content, even if the page experience is sub-par." [G] (C03-003.2; S-R1-013) Google still advises good vitals: "We recommend site owners achieve good Core Web Vitals for success with Search and to ensure a great user experience generally." [G] (C03-003.3; S-R1-013)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> The page resolves the searcher's need first; speed work comes after [DM] (C03-003.4; house QA checklist v2.1 C1.3).</li>
-<li><strong>How to measure:</strong> Compare your page's answer with the top results before spending time on speed [DM] (C03-003.5; house QA checklist v2.1 C1.3).</li>
-<li><strong>QA check:</strong> T3.1; C1.3 (house QA sources)</li>
-<li><strong>How to act:</strong> Fix content gaps before chasing small speed gains [DM] (C03-003.6; house QA checklist v2.1 C1.3). Skill: seo-page-qa-gate.</li>
+<li><strong>What good looks like:</strong> The page resolves the searcher's need first; speed work comes after [P] (C03-003.4).</li>
+<li><strong>How to measure:</strong> Compare your page's answer with the top results before spending time on speed [P] (C03-003.5).</li>
+<li><strong>How to act:</strong> Fix content gaps before chasing small speed gains [P] (C03-003.6).</li>
 <li><strong>Myths and conflicts:</strong> Myth: speed alone wins rankings. Google ranks the most relevant content even when its page experience is poor [G] (C03-003.7; S-R1-013).</li>
 <li><strong>Source ids:</strong> S-R1-013</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -107,10 +104,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> Google's self-check asks "Are your pages served in a secure fashion?" [G] (C03-004.2; S-R1-013) and "Do your pages avoid using intrusive interstitials?" [G] (C03-004.3; S-R1-013)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed; weak (effect)</li>
-<li><strong>What good looks like:</strong> HTTPS everywhere [DM] (C03-004.4; house QA checklist v2.1 T4.9), and no overlay hides the main content [DM] (C03-004.5; house QA checklist v2.1 C1.17).</li>
-<li><strong>How to measure:</strong> Check for mixed content and for pop-ups that cover the content on phones [DM] (C03-004.6; house QA checklist v2.1 T4.9).</li>
-<li><strong>QA check:</strong> T4.9; C1.17 (house QA sources)</li>
-<li><strong>How to act:</strong> Keep consent and offer notices compact so the main content stays visible [DM] (C03-004.7; house QA checklist v2.1 C1.17). Skill: landingpage-built.</li>
+<li><strong>What good looks like:</strong> HTTPS everywhere [P] (C03-004.4), and no overlay hides the main content [P] (C03-004.5).</li>
+<li><strong>How to measure:</strong> Check for mixed content and for pop-ups that cover the content on phones [P] (C03-004.6).</li>
+<li><strong>How to act:</strong> Keep consent and offer notices compact so the main content stays visible [P] (C03-004.7).</li>
 <li><strong>Myths and conflicts:</strong> No myth named. Google does not say how much either aspect moves rankings [G] (C03-004.8; S-R1-013).</li>
 <li><strong>Source ids:</strong> S-R1-013</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -122,9 +118,8 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
 <li><strong>What good looks like:</strong> Decisions rest on field data where enough exists [G] (C03-005.5; S-R1-015).</li>
-<li><strong>How to measure:</strong> Read the Core Web Vitals report for phones at the 75th percentile [DM] (C03-005.6; house QA checklist v2.1 T3.1).</li>
-<li><strong>QA check:</strong> T3.1; T3.2; T3.3 (house QA sources)</li>
-<li><strong>How to act:</strong> Use lab tests to find causes, field data to judge the result [G] (C03-005.7; S-R1-015). Skill: seo-page-qa-gate.</li>
+<li><strong>How to measure:</strong> Read the Core Web Vitals report for phones at the 75th percentile [P] (C03-005.6).</li>
+<li><strong>How to act:</strong> Use lab tests to find causes, field data to judge the result [G] (C03-005.7; S-R1-015).</li>
 <li><strong>Myths and conflicts:</strong> Myth: one lab run tells you how Google sees the page. Google's thresholds use real-visitor data at the 75th percentile [G] (C03-005.8; S-R1-015).</li>
 <li><strong>Source ids:</strong> S-R1-015; S-R1-014</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -137,8 +132,7 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Strength:</strong> myth (100 needed); confirmed (thresholds)</li>
 <li><strong>What good looks like:</strong> All three vitals at good; further gains only where they help visitors [G] (C03-006.4; S-R1-014).</li>
 <li><strong>How to measure:</strong> Pass or fail against the three thresholds, not a lab score [G] (C03-006.5; S-R1-015).</li>
-<li><strong>QA check:</strong> T3.1; T3.2; T3.3 (house QA sources)</li>
-<li><strong>How to act:</strong> Score speed as pass or fail on the thresholds [G] (C03-006.6; S-R1-015). Skill: seo_readiness.</li>
+<li><strong>How to act:</strong> Score speed as pass or fail on the thresholds [G] (C03-006.6; S-R1-015).</li>
 <li><strong>Myths and conflicts:</strong> Myth: a score of 100 is needed to rank. Google asks for good vitals, not a perfect score [G] (C03-006.7; S-R1-014).</li>
 <li><strong>Source ids:</strong> S-R1-014; S-R1-013; S-R1-015</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>

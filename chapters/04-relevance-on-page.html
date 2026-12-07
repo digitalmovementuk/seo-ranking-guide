@@ -57,19 +57,18 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <main>
 <header class="doc"><h1>04 Relevance and on-page signals</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 04-relevance-on-page.md</p></header>
 <h2 id="in-plain-words">In plain words</h2>
-<p>The words and ideas on a page still tell Google what it is about, so use the words people search with in titles, headings and link text. Google sets no rules for keyword density, exact positions or heading form, and it ignores the meta keywords tag. Meta descriptions shape the snippet under a result, not the ranking. Several house rules are stricter than Google's guidance; each one is recorded below as a conflict for a later decision. What to do: write one clear title and main heading per page, use the searcher's words once and naturally, and skip formulas.</p>
-<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [DM] house rule (house QA checklist v2.1, house ranking-criteria playbook, house page-build rule register). Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
+<p>The words and ideas on a page still tell Google what it is about, so use the words people search with in titles, headings and link text. Google sets no rules for keyword density, exact positions or heading form, and it ignores the meta keywords tag. Meta descriptions shape the snippet under a result, not the ranking. Several practitioner rules are stricter than Google's guidance; each one is recorded below as a conflict for a later decision. What to do: write one clear title and main heading per page, use the searcher's words once and naturally, and skip formulas.</p>
+<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [P] practitioner guidance. Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
 <h3 id="c04-001-words-in-prominent-places">C04-001 Words in prominent places</h3>
 <ul>
 <li><strong>What it is:</strong> Google reads the words on a page, especially in prominent places, to judge relevance [G] (C04-001.1; S-R1-042).</li>
 <li><strong>Mechanism:</strong> "Use words that people would use to look for your content, and place those words in prominent locations on the page, such as the title and main heading of a page, and other descriptive locations such as alt text and link text." [G] (C04-001.2; S-R1-042)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed; weak (fixed positions)</li>
-<li><strong>What good looks like:</strong> The main search phrase is in the main heading [DM] (C04-001.3; house page-build rule register FK1.5).</li>
-<li><strong>How to measure:</strong> One main heading per page [DM] (C04-001.4; house QA checklist v2.1 C3.1).</li>
-<li><strong>QA check:</strong> C3.1; C3.7; C1.11 (house QA sources)</li>
-<li><strong>How to act:</strong> Put the main search phrase in the title [DM] (C04-001.5; house page-build rule register FK1.2). Skill: landingpage-built.</li>
-<li><strong>Myths and conflicts:</strong> Conflict: the house playbook adds exact rules (keyword first in the title, in the main heading, slug and first 100 words) [DM] (C04-001.6; house ranking-criteria playbook B7). Google names prominent places but no fixed positions [G] (C04-001.7; S-R1-042).</li>
+<li><strong>What good looks like:</strong> The main search phrase is in the main heading [P] (C04-001.3).</li>
+<li><strong>How to measure:</strong> One main heading per page [P] (C04-001.4).</li>
+<li><strong>How to act:</strong> Put the main search phrase in the title [P] (C04-001.5).</li>
+<li><strong>Myths and conflicts:</strong> Conflict: the practitioner guidance adds exact rules (keyword first in the title, in the main heading, slug and first 100 words) [P] (C04-001.6). Google names prominent places but no fixed positions [G] (C04-001.7; S-R1-042).</li>
 <li><strong>Source ids:</strong> S-R1-042</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -80,10 +79,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
 <li><strong>What good looks like:</strong> "Write descriptive and concise text for your <code>&lt;title&gt;</code> elements." [G] (C04-002.5; S-R1-026) "Brand your titles concisely." [G] (C04-002.6; S-R1-026) "It's sometimes helpful to have a few descriptive terms in the <code>&lt;title&gt;</code> element, but there's no reason to have the same words or phrases appear multiple times." [G] (C04-002.7; S-R1-026)</li>
-<li><strong>How to measure:</strong> Each title is unique on the site [DM] (C04-002.8; house QA checklist v2.1 C3.6).</li>
-<li><strong>QA check:</strong> C3.6; C3.7; C3.8 (house QA sources)</li>
-<li><strong>How to act:</strong> Make each title specific to the page [DM] (C04-002.9; house QA checklist v2.1 C3.7). Skill: landingpage-built.</li>
-<li><strong>Myths and conflicts:</strong> Conflict: the house rules set the keyword first and a title of at most 65 characters [DM] (C04-002.10; house ranking-criteria playbook B7; house page-build rule register K2). Google sets no character limit; it truncates to fit the device [G] (C04-002.11; S-R1-026). Related: C10-007.</li>
+<li><strong>How to measure:</strong> Each title is unique on the site [P] (C04-002.8).</li>
+<li><strong>How to act:</strong> Make each title specific to the page [P] (C04-002.9).</li>
+<li><strong>Myths and conflicts:</strong> Conflict: the practitioner rules set the keyword first and a title of at most 65 characters [P] (C04-002.10). Google sets no character limit; it truncates to fit the device [G] (C04-002.11; S-R1-026). Related: C10-007.</li>
 <li><strong>Source ids:</strong> S-R1-026</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -93,11 +91,10 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "Google primarily uses the content on the page to automatically determine the appropriate snippet." [G] (C04-003.2; S-R1-027) "However, Google sometimes uses the meta description HTML element if it might give users a more accurate description of the page than content taken directly from the page." [G] (C04-003.3; S-R1-027)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed (snippet); myth (ranking)</li>
-<li><strong>What good looks like:</strong> Each page has a unique, accurate meta description [DM] (C04-003.4; house QA checklist v2.1 C3.9).</li>
-<li><strong>How to measure:</strong> Check that each meta description summarises the page [DM] (C04-003.5; house QA checklist v2.1 C3.9).</li>
-<li><strong>QA check:</strong> C3.9 (house QA sources)</li>
-<li><strong>How to act:</strong> Write the meta description to the house format [DM] (C04-003.6; house page-build rule register FK1.3). Skill: landingpage-built.</li>
-<li><strong>Myths and conflicts:</strong> Myth: the meta description is a ranking factor. Google's snippet guide describes it only as a source for snippets [G] (C04-003.7; S-R1-027). Conflict: the house rules set a keyword at the front, a number and 120 to 140 characters [DM] (C04-003.8; house page-build rule register FK1.3; house page-build rule register K2); Google sets no length.</li>
+<li><strong>What good looks like:</strong> Each page has a unique, accurate meta description [P] (C04-003.4).</li>
+<li><strong>How to measure:</strong> Check that each meta description summarises the page [P] (C04-003.5).</li>
+<li><strong>How to act:</strong> Write the meta description to the practitioner format [P] (C04-003.6).</li>
+<li><strong>Myths and conflicts:</strong> Myth: the meta description is a ranking factor. Google's snippet guide describes it only as a source for snippets [G] (C04-003.7; S-R1-027). Conflict: the practitioner rules set a keyword at the front, a number and 120 to 140 characters [P] (C04-003.8); Google sets no length.</li>
 <li><strong>Source ids:</strong> S-R1-027</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -107,11 +104,10 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> Google names "the title and main heading of a page" among the prominent places for the words people search with [G] (C04-004.2; S-R1-042). Its Search Essentials set no rule on how many headings to use or how to phrase them [G] (C04-004.3; S-R1-042).</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed; weak (form)</li>
-<li><strong>What good looks like:</strong> One main heading [DM] (C04-004.4; house QA checklist v2.1 C3.1).</li>
-<li><strong>How to measure:</strong> Each heading makes sense on its own [DM] (C04-004.5; house QA checklist v2.1 C3.3).</li>
-<li><strong>QA check:</strong> C3.1; C3.3; C3.4; C3.5 (house QA sources)</li>
-<li><strong>How to act:</strong> Write the first subheading to the house rule [DM] (C04-004.6; house page-build rule register FK1.7). Skill: landingpage-built.</li>
-<li><strong>Myths and conflicts:</strong> Conflict inside the house rules: the page-build register asks that at least half of the subheadings be questions [DM] (C04-004.7; house page-build rule register LB1.4), and the playbook takes subheadings from People Also Ask [DM] (C04-004.8; house ranking-criteria playbook B10). The QA checklist asks that headings be statements and never questions [DM] (C04-004.9; house QA checklist v2.1 C3.2). Google sets no rule either way [G] (C04-004.10; S-R1-042).</li>
+<li><strong>What good looks like:</strong> One main heading [P] (C04-004.4).</li>
+<li><strong>How to measure:</strong> Each heading makes sense on its own [P] (C04-004.5).</li>
+<li><strong>How to act:</strong> Write the first subheading to the practitioner rule [P] (C04-004.6).</li>
+<li><strong>Myths and conflicts:</strong> Conflict inside the practitioner rules: the page-build register asks that at least half of the subheadings be questions [P] (C04-004.7), and the guidance takes subheadings from People Also Ask [P] (C04-004.8). The QA checklist asks that headings be statements and never questions [P] (C04-004.9). Google sets no rule either way [G] (C04-004.10; S-R1-042).</li>
 <li><strong>Source ids:</strong> S-R1-042</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -121,11 +117,10 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> The spam policy names "Repeating the same words or phrases so often that it sounds unnatural" and "Blocks of text that list cities and regions that a web page is trying to rank for" as keyword stuffing [G] (C04-005.2; S-R1-002). In titles, "this kind of keyword stuffing can make your results look spammy to Google and to users." [G] (C04-005.3; S-R1-026)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> myth (ideal density); confirmed (stuffing is spam)</li>
-<li><strong>What good looks like:</strong> Words read naturally [DM] (C04-005.4; house QA checklist v2.1 C1.11).</li>
-<li><strong>How to measure:</strong> Read the page aloud and cut any repetition that sounds forced [DM] (C04-005.5; house QA checklist v2.1 C1.11).</li>
-<li><strong>QA check:</strong> C1.11; C3.8 (house QA sources)</li>
-<li><strong>How to act:</strong> No repeated phrase variants in titles and headings [DM] (C04-005.6; house QA checklist v2.1 C3.8). Skill: seo-page-qa-gate.</li>
-<li><strong>Myths and conflicts:</strong> Myth: there is an ideal keyword density. Conflict: the house playbook sets a density of 0.9 to 1.2 percent [DM] (C04-005.7; house ranking-criteria playbook B7). Google documents no density and treats unnatural repetition as spam [G] (C04-005.8; S-R1-002).</li>
+<li><strong>What good looks like:</strong> Words read naturally [P] (C04-005.4).</li>
+<li><strong>How to measure:</strong> Read the page aloud and cut any repetition that sounds forced [P] (C04-005.5).</li>
+<li><strong>How to act:</strong> No repeated phrase variants in titles and headings [P] (C04-005.6).</li>
+<li><strong>Myths and conflicts:</strong> Myth: there is an ideal keyword density. Conflict: the practitioner guidance sets a density of 0.9 to 1.2 percent [P] (C04-005.7). Google documents no density and treats unnatural repetition as spam [G] (C04-005.8; S-R1-002).</li>
 <li><strong>Source ids:</strong> S-R1-002; S-R1-026</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -135,11 +130,10 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "Our ranking systems consider the words in domain names as one of many factors to determine if content is relevant to a search." [G] (C04-006.2; S-R1-005) "However, our exact match domain system works to ensure we don't give too much credit for content hosted under domains designed to exactly match particular queries." [G] (C04-006.3; S-R1-005) For paths, "When possible, use readable words rather than long ID numbers in your URLs." [G] (C04-006.4; S-R1-045)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed (minor factor); myth (exact match domain alone)</li>
-<li><strong>What good looks like:</strong> Readable, lowercase, hyphenated addresses [DM] (C04-006.5; house QA checklist v2.1 T4.1).</li>
-<li><strong>How to measure:</strong> The slug follows the house slug rule [DM] (C04-006.6; house page-build rule register FK1.4).</li>
-<li><strong>QA check:</strong> T4.1 (house QA sources)</li>
-<li><strong>How to act:</strong> Choose a readable slug; do not buy a keyword domain for ranking [DM] (C04-006.7; house page-build rule register FK1.4). Skill: seo-sitemap.</li>
-<li><strong>Myths and conflicts:</strong> Myth: an exact-match domain ranks by itself. Google's exact match domain system limits that credit [G] (C04-006.8; S-R1-005). Conflict: the house playbook asks for the keyword in the slug [DM] (C04-006.9; house ranking-criteria playbook B7). Related: C07-008.</li>
+<li><strong>What good looks like:</strong> Readable, lowercase, hyphenated addresses [P] (C04-006.5).</li>
+<li><strong>How to measure:</strong> The slug follows the practitioner slug rule [P] (C04-006.6).</li>
+<li><strong>How to act:</strong> Choose a readable slug; do not buy a keyword domain for ranking [P] (C04-006.7).</li>
+<li><strong>Myths and conflicts:</strong> Myth: an exact-match domain ranks by itself. Google's exact match domain system limits that credit [G] (C04-006.8; S-R1-005). Conflict: the practitioner guidance asks for the keyword in the slug [P] (C04-006.9). Related: C07-008.</li>
 <li><strong>Source ids:</strong> S-R1-005; S-R1-045</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -151,8 +145,7 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Strength:</strong> myth (it helps); confirmed (ignored)</li>
 <li><strong>What good looks like:</strong> The tag is left out or ignored [G] (C04-007.3; S-R1-007).</li>
 <li><strong>How to measure:</strong> No check needed [G] (C04-007.4; S-R1-007).</li>
-<li><strong>QA check:</strong> none in the house QA sources</li>
-<li><strong>How to act:</strong> Do not spend time on the meta keywords tag [G] (C04-007.5; S-R1-007). Skill: landingpage-built.</li>
+<li><strong>How to act:</strong> Do not spend time on the meta keywords tag [G] (C04-007.5; S-R1-007).</li>
 <li><strong>Myths and conflicts:</strong> Myth: the meta keywords tag helps rankings. Google says it does not use it [G] (C04-007.6; S-R1-007).</li>
 <li><strong>Source ids:</strong> S-R1-007</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -164,9 +157,8 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
 <li><strong>What good looks like:</strong> "The most important attribute when it comes to providing more metadata for an image is the alt text" [G] (C04-008.5; S-R1-047).</li>
-<li><strong>How to measure:</strong> Every meaningful image has descriptive alt text [DM] (C04-008.6; house QA checklist v2.1 C3.10).</li>
-<li><strong>QA check:</strong> C3.10; C2.18; C2.19 (house QA sources)</li>
-<li><strong>How to act:</strong> Use figure and figcaption for images that carry information [DM] (C04-008.7; house QA checklist v2.1 C2.19). Skill: landingpage-built.</li>
+<li><strong>How to measure:</strong> Every meaningful image has descriptive alt text [P] (C04-008.6).</li>
+<li><strong>How to act:</strong> Use figure and figcaption for images that carry information [P] (C04-008.7).</li>
 <li><strong>Myths and conflicts:</strong> Myth: file names matter a lot. Google says they give only very light clues [G] (C04-008.8; S-R1-047).</li>
 <li><strong>Source ids:</strong> S-R1-047</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -177,11 +169,10 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> Google's passage ranking can "identify individual sections" of a page [G] (C04-009.2; S-R1-005). Its self-check asks "Are you writing to a particular word count because you've heard or read that Google has a preferred word count?" and answers "(No, we don't.)" [G] (C04-009.3; S-R1-050)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed; weak (fixed length)</li>
-<li><strong>What good looks like:</strong> Each section opens with a direct answer [DM] (C04-009.4; house QA checklist v2.1 C2.1) that can be lifted out on its own [DM] (C04-009.5; house QA checklist v2.1 C2.5).</li>
-<li><strong>How to measure:</strong> The opening answer runs about 40 to 50 words [DM] (C04-009.6; house QA checklist v2.1 C2.2).</li>
-<li><strong>QA check:</strong> C2.1; C2.2; C2.5 (house QA sources)</li>
-<li><strong>How to act:</strong> Keep opening answers short and complete [DM] (C04-009.7; house page-build rule register LB1.5). Skill: landingpage-built.</li>
-<li><strong>Myths and conflicts:</strong> Conflict inside the house rules: the page-build register sets 40 to 60 words [DM] (C04-009.8; house page-build rule register LB1.5), the QA checklist 40 to 50 words [DM] (C04-009.9; house QA checklist v2.1 C2.2). Google sets no length [G] (C04-009.10; S-R1-050). Related: C14-012.</li>
+<li><strong>What good looks like:</strong> Each section opens with a direct answer [P] (C04-009.4) that can be lifted out on its own [P] (C04-009.5).</li>
+<li><strong>How to measure:</strong> The opening answer runs about 40 to 50 words [P] (C04-009.6).</li>
+<li><strong>How to act:</strong> Keep opening answers short and complete [P] (C04-009.7).</li>
+<li><strong>Myths and conflicts:</strong> Conflict inside the practitioner rules: the page-build register sets 40 to 60 words [P] (C04-009.8), the QA checklist 40 to 50 words [P] (C04-009.9). Google sets no length [G] (C04-009.10; S-R1-050). Related: C14-012.</li>
 <li><strong>Source ids:</strong> S-R1-050; S-R1-005</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>

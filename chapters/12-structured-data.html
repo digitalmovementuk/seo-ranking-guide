@@ -58,17 +58,16 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <header class="doc"><h1>12 Structured data and search-result features</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 12-structured-data.md</p></header>
 <h2 id="in-plain-words">In plain words</h2>
 <p>Structured data helps Google understand a page and makes it eligible for special result displays; it does not raise rankings. The markup must match what visitors can see, and a manual action for false markup removes those displays. FAQ results ended in May 2026, and several other display types were phased out in 2025. This is all documented plainly by Google. What to do: use JSON-LD for the organisation, local business, articles and author pages, and drop markup that only served old displays.</p>
-<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [DM] house rule (house QA checklist v2.1, house ranking-criteria playbook, house page-build rule register). Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
+<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [P] practitioner guidance. Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
 <h3 id="c12-001-structured-data-enables-displays-not-rankings">C12-001 Structured data enables displays, not rankings</h3>
 <ul>
 <li><strong>What it is:</strong> Markup can make a page eligible for rich results; it is not a ranking boost [G] (C12-001.1; S-R1-052).</li>
 <li><strong>Mechanism:</strong> "Google uses structured data that it finds on the web to understand the content of the page" [G] (C12-001.2; S-R1-032). "Using structured data enables a feature to be present, it does not guarantee that it will be present." [G] (C12-001.3; S-R1-052) "A structured data manual action means that a page loses eligibility for appearance as a rich result; it doesn't affect how the page ranks in Google web search." [G] (C12-001.4; S-R1-052)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> No claim that markup improves rankings [DM] (C12-001.5; house QA checklist v2.1 S5.7).</li>
+<li><strong>What good looks like:</strong> No claim that markup improves rankings [P] (C12-001.5).</li>
 <li><strong>How to measure:</strong> "Google does not guarantee that your structured data will show up in search results, even if your page is marked up correctly according to the Rich Results Test." [G] (C12-001.6; S-R1-052)</li>
-<li><strong>QA check:</strong> S5.7; S1.1 (house QA sources)</li>
-<li><strong>How to act:</strong> Use only markup types Google supports [DM] (C12-001.7; house QA checklist v2.1 S1.1). Skill: landingpage-built.</li>
+<li><strong>How to act:</strong> Use only markup types Google supports [P] (C12-001.7).</li>
 <li><strong>Myths and conflicts:</strong> Myth: structured data boosts rankings. Even a manual action for markup "doesn't affect how the page ranks in Google web search" [G] (C12-001.8; S-R1-052).</li>
 <li><strong>Source ids:</strong> S-R1-052; S-R1-032</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -79,10 +78,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "Don't mark up content that is not visible to readers of the page." [G] (C12-002.2; S-R1-052) Google lists as a quality problem: "The structured data is not representative of the main content of the page, or is potentially misleading." [G] (C12-002.3; S-R1-052) "Don't mark up irrelevant or misleading content, such as fake reviews or content unrelated to the focus of a page." [G] (C12-002.4; S-R1-052)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Markup is a true picture of the page [DM] (C12-002.5; house QA checklist v2.1 S5.2) and of the business identity [DM] (C12-002.6; house QA checklist v2.1 S5.3).</li>
-<li><strong>How to measure:</strong> Breadcrumb markup matches the visible breadcrumb [DM] (C12-002.7; house QA checklist v2.1 S3.3).</li>
-<li><strong>QA check:</strong> S5.2; S5.3; S3.3 (house QA sources)</li>
-<li><strong>How to act:</strong> Compare each marked-up value with the visible page [DM] (C12-002.8; house QA checklist v2.1 S5.2). Skill: seo-page-qa-gate.</li>
+<li><strong>What good looks like:</strong> Markup is a true picture of the page [P] (C12-002.5) and of the business identity [P] (C12-002.6).</li>
+<li><strong>How to measure:</strong> Breadcrumb markup matches the visible breadcrumb [P] (C12-002.7).</li>
+<li><strong>How to act:</strong> Compare each marked-up value with the visible page [P] (C12-002.8).</li>
 <li><strong>Myths and conflicts:</strong> No myth named.</li>
 <li><strong>Source ids:</strong> S-R1-052</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -93,10 +91,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "all 3 formats are equally fine for Google, as long as the markup is valid and properly implemented per the feature's documentation." [G] (C12-003.2; S-R1-032) "In general, we recommend using a format that's easiest for you to implement and maintain (in most cases, that's JSON-LD)" [G] (C12-003.3; S-R1-032). "In general, defining more recommended features can make it more likely that your information can appear in Search results with enhanced display." [G] (C12-003.4; S-R1-032)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> JSON-LD [DM] (C12-003.5; house QA checklist v2.1 S5.1), tested in the Rich Results Test [DM] (C12-003.6; house QA checklist v2.1 S5.4).</li>
-<li><strong>How to measure:</strong> The markup validates without errors [DM] (C12-003.7; house QA checklist v2.1 S5.5).</li>
-<li><strong>QA check:</strong> S5.1; S5.4; S5.5 (house QA sources)</li>
-<li><strong>How to act:</strong> One coherent schema set per page [DM] (C12-003.8; house page-build rule register LB1.10). Skill: landingpage-built.</li>
+<li><strong>What good looks like:</strong> JSON-LD [P] (C12-003.5), tested in the Rich Results Test [P] (C12-003.6).</li>
+<li><strong>How to measure:</strong> The markup validates without errors [P] (C12-003.7).</li>
+<li><strong>How to act:</strong> One coherent schema set per page [P] (C12-003.8).</li>
 <li><strong>Myths and conflicts:</strong> Myth: JSON-LD ranks better than other formats. Google says all three are equally fine [G] (C12-003.9; S-R1-032).</li>
 <li><strong>Source ids:</strong> S-R1-032</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -107,11 +104,10 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "We're phasing out these specific structured data types because our analysis shows that they're not commonly used in Search, and we found that these specific displays are no longer providing significant additional value for users." [G] (C12-004.2; S-R1-034) Google "Added a deprecation notice to the FAQ rich result documentation." [G] (C12-004.3; S-R1-001) "This feature will no longer appear in Google Search starting May 7, 2026." [G] (C12-004.4; S-R1-001)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> No FAQPage markup [DM] (C12-004.5; house QA checklist v2.1 S1.2) and no HowTo markup [DM] (C12-004.6; house QA checklist v2.1 S1.3).</li>
-<li><strong>How to measure:</strong> No Sitelinks Searchbox markup [DM] (C12-004.7; house QA checklist v2.1 S1.4).</li>
-<li><strong>QA check:</strong> S1.1; S1.2; S1.3; S1.4 (house QA sources)</li>
-<li><strong>How to act:</strong> Remove FAQPage markup; keep visible FAQ text where it helps readers [DM] (C12-004.8; house QA checklist v2.1 S1.2). Skill: landingpage-built.</li>
-<li><strong>Myths and conflicts:</strong> Conflict inside the house rules: the page-build register and playbook still call for FAQPage markup with at least four People Also Ask questions [DM] (C12-004.9; house page-build rule register G4; house page-build rule register LB1.8; house ranking-criteria playbook B11). The QA checklist forbids FAQPage markup [DM] (C12-004.10; house QA checklist v2.1 S1.2). Google ended FAQ results on 7 May 2026 [G] (C12-004.11; S-R1-001). "The use of these structured data types outside of Google Search (and dependent features) is not affected." [G] (C12-004.12; S-R1-034)</li>
+<li><strong>What good looks like:</strong> No FAQPage markup [P] (C12-004.5) and no HowTo markup [P] (C12-004.6).</li>
+<li><strong>How to measure:</strong> No Sitelinks Searchbox markup [P] (C12-004.7).</li>
+<li><strong>How to act:</strong> Remove FAQPage markup; keep visible FAQ text where it helps readers [P] (C12-004.8).</li>
+<li><strong>Myths and conflicts:</strong> Conflict inside the practitioner rules: the page-build register and guidance still call for FAQPage markup with at least four People Also Ask questions [P] (C12-004.9). The QA checklist forbids FAQPage markup [P] (C12-004.10). Google ended FAQ results on 7 May 2026 [G] (C12-004.11; S-R1-001). "The use of these structured data types outside of Google Search (and dependent features) is not affected." [G] (C12-004.12; S-R1-034)</li>
 <li><strong>Source ids:</strong> S-R1-001; S-R1-034</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -121,10 +117,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "There are no required properties; instead, we recommend adding as many properties that are relevant to your organization." [G] (C12-005.2; S-R1-035) "Some properties are used behind the scenes to disambiguate your organization from other organizations" and some "while others can influence visual elements in Search results" [G] (C12-005.3; S-R1-035).</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Organization markup on every page [DM] (C12-005.4; house QA checklist v2.1 S2.4), with logo [DM] (C12-005.5; house QA checklist v2.1 S2.5), sameAs profiles [DM] (C12-005.6; house QA checklist v2.1 S2.6) and a stable @id [DM] (C12-005.7; house QA checklist v2.1 S2.7).</li>
-<li><strong>How to measure:</strong> Validate the markup and compare it with the business facts [DM] (C12-005.8; house QA checklist v2.1 S2.4).</li>
-<li><strong>QA check:</strong> S2.4; S2.5; S2.6; S2.7 (house QA sources)</li>
-<li><strong>How to act:</strong> Add every relevant property the business can back with facts [G] (C12-005.9; S-R1-035). Skill: landingpage-built.</li>
+<li><strong>What good looks like:</strong> Organization markup on every page [P] (C12-005.4), with logo [P] (C12-005.5), sameAs profiles [P] (C12-005.6) and a stable @id [P] (C12-005.7).</li>
+<li><strong>How to measure:</strong> Validate the markup and compare it with the business facts [P] (C12-005.8).</li>
+<li><strong>How to act:</strong> Add every relevant property the business can back with facts [G] (C12-005.9; S-R1-035).</li>
 <li><strong>Myths and conflicts:</strong> No myth named. Related: C09-003.</li>
 <li><strong>Source ids:</strong> S-R1-035</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -135,10 +130,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "With Local Business structured data, you can tell Google about business hours, different departments within a business, reviews (if your site captures reviews about other businesses), and more." [G] (C12-006.2; S-R1-036) "You must include the required properties for your content to be eligible for display as a rich result." [G] (C12-006.3; S-R1-036) The address property is "The physical location of the business." [G] (C12-006.4; S-R1-036)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Required properties present [DM] (C12-006.5; house QA checklist v2.1 S2.1), with the most specific subtype [DM] (C12-006.6; house QA checklist v2.1 S2.2).</li>
-<li><strong>How to measure:</strong> Recommended properties filled where true [DM] (C12-006.7; house QA checklist v2.1 S2.3).</li>
-<li><strong>QA check:</strong> S2.1; S2.2; S2.3 (house QA sources)</li>
-<li><strong>How to act:</strong> Mark up only real locations; see C11-007 and C11-003 for businesses without an office [DM] (C12-006.8; house QA checklist v2.1 S2.1). Skill: landingpage-built.</li>
+<li><strong>What good looks like:</strong> Required properties present [P] (C12-006.5), with the most specific subtype [P] (C12-006.6).</li>
+<li><strong>How to measure:</strong> Recommended properties filled where true [P] (C12-006.7).</li>
+<li><strong>How to act:</strong> Mark up only real locations; see C11-007 and C11-003 for businesses without an office [P] (C12-006.8).</li>
 <li><strong>Myths and conflicts:</strong> No myth named.</li>
 <li><strong>Source ids:</strong> S-R1-036</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -149,11 +143,10 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "A review snippet can be about Book, Recipe, Movie, Product, Software App, and Local business." [G] (C12-007.2; S-R1-033) "Don't include fake or undisclosed incentivized reviews on your page or in your structured data markup." [G] (C12-007.3; S-R1-037) Google "Added a new guideline to the review snippet documentation about fake and undisclosed incentivized reviews." [G] (C12-007.4; S-R1-001) "For aggregate reviews, you must supply the average rating for the rich snippet to display." [G] (C12-007.5; S-R1-037)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> No self-serving review markup on the business's own pages [DM] (C12-007.6; house QA checklist v2.1 S4.1); reviews come from third parties [DM] (C12-007.7; house QA checklist v2.1 S4.2).</li>
-<li><strong>How to measure:</strong> Every marked-up review is genuine [DM] (C12-007.8; house QA checklist v2.1 S4.3).</li>
-<li><strong>QA check:</strong> S4.1; S4.2; S4.3 (house QA sources)</li>
-<li><strong>How to act:</strong> Remove review markup about the business on its own site [DM] (C12-007.9; house QA checklist v2.1 S4.1). Skill: seo-page-qa-gate.</li>
-<li><strong>Myths and conflicts:</strong> Conflict inside the house rules: the playbook adds AggregateRating once there are 10 or more reviews [DM] (C12-007.10; house ranking-criteria playbook C18), while the QA checklist forbids self-serving review markup [DM] (C12-007.11; house QA checklist v2.1 S4.1). Google bans "Reviews that aren't based on a genuine experience of a product or service" [G] (C12-007.12; S-R1-037). Google's self-serving rule, checked live 2026-12-06: "If the entity that's being reviewed controls the reviews about itself, their pages that use LocalBusiness or any other type of Organization structured data are ineligible for star review feature." [G] (C12-007.13; S-R1-037) This includes reviews shown "through an embedded third-party widget (for example, Google Business reviews or Facebook reviews widget)." [G] (C12-007.14; S-R1-037) Google also says "Don't aggregate reviews or ratings from other websites." [G] (C12-007.15; S-R1-037) The QA checklist side matches Google; Gate 1 decides.</li>
+<li><strong>What good looks like:</strong> No self-serving review markup on the business's own pages [P] (C12-007.6); reviews come from third parties [P] (C12-007.7).</li>
+<li><strong>How to measure:</strong> Every marked-up review is genuine [P] (C12-007.8).</li>
+<li><strong>How to act:</strong> Remove review markup about the business on its own site [P] (C12-007.9).</li>
+<li><strong>Myths and conflicts:</strong> Conflict inside the practitioner rules: the guidance adds AggregateRating once there are 10 or more reviews [P] (C12-007.10), while the QA checklist forbids self-serving review markup [P] (C12-007.11). Google bans "Reviews that aren't based on a genuine experience of a product or service" [G] (C12-007.12; S-R1-037). Google's self-serving rule, checked live 2026-12-06: "If the entity that's being reviewed controls the reviews about itself, their pages that use LocalBusiness or any other type of Organization structured data are ineligible for star review feature." [G] (C12-007.13; S-R1-037) This includes reviews shown "through an embedded third-party widget (for example, Google Business reviews or Facebook reviews widget)." [G] (C12-007.14; S-R1-037) Google also says "Don't aggregate reviews or ratings from other websites." [G] (C12-007.15; S-R1-037) The QA checklist side matches Google.</li>
 <li><strong>Source ids:</strong> S-R1-037; S-R1-033; S-R1-001</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
 </ul>
@@ -163,10 +156,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "While there's no markup requirement to be eligible for Google News features like Top stories, you can add Article to more explicitly tell Google what your content is about (for example, that it's a news article, who the author is, or what the title of the article is)." [G] (C12-008.2; S-R1-038) "ProfilePage markup is designed for any site where creators (either people or organizations) share first-hand perspectives." [G] (C12-008.3; S-R1-048) For dates, "specify the datePublished and/or dateModified fields." [G] (C12-008.4; S-R1-028)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Article markup on articles [DM] (C12-008.5; house QA checklist v2.1 S3.4) and an author page [DM] (C12-008.6; house QA checklist v2.1 E1.2).</li>
+<li><strong>What good looks like:</strong> Article markup on articles [P] (C12-008.5) and an author page [P] (C12-008.6).</li>
 <li><strong>How to measure:</strong> Validate the markup and check the dates match the page [G] (C12-008.7; S-R1-028).</li>
-<li><strong>QA check:</strong> S3.4; E1.2 (house QA sources)</li>
-<li><strong>How to act:</strong> Link Article markup to the author page through one schema set [DM] (C12-008.8; house page-build rule register LB1.10). Skill: landingpage-built.</li>
+<li><strong>How to act:</strong> Link Article markup to the author page through one schema set [P] (C12-008.8).</li>
 <li><strong>Myths and conflicts:</strong> No myth named.</li>
 <li><strong>Source ids:</strong> S-R1-038; S-R1-048; S-R1-028</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
@@ -177,10 +169,9 @@ footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);col
 <li><strong>Mechanism:</strong> "If your page contains a structured data issue, it can result in a manual action." [G] (C12-009.2; S-R1-052) To recover, fix it and ask for review: "In your reconsideration request, describe your fixes." [G] (C12-009.3; S-R1-039)</li>
 <li><strong>Grade:</strong> [G]</li>
 <li><strong>Strength:</strong> confirmed</li>
-<li><strong>What good looks like:</strong> Markup passes the Rich Results Test [DM] (C12-009.4; house QA checklist v2.1 S5.4), and Search Console enhancement reports are checked after seven days or more [DM] (C12-009.5; house QA checklist v2.1 V1.5).</li>
-<li><strong>How to measure:</strong> Run the Rich Results Test after release [DM] (C12-009.6; house QA checklist v2.1 V1.2).</li>
-<li><strong>QA check:</strong> S5.4; V1.2; V1.5 (house QA sources)</li>
-<li><strong>How to act:</strong> Check the enhancement reports a week after release [DM] (C12-009.7; house QA checklist v2.1 V1.5). Skill: seo-page-qa-gate.</li>
+<li><strong>What good looks like:</strong> Markup passes the Rich Results Test [P] (C12-009.4), and Search Console enhancement reports are checked after seven days or more [P] (C12-009.5).</li>
+<li><strong>How to measure:</strong> Run the Rich Results Test after release [P] (C12-009.6).</li>
+<li><strong>How to act:</strong> Check the enhancement reports a week after release [P] (C12-009.7).</li>
 <li><strong>Myths and conflicts:</strong> Myth: a markup manual action removes the page from Google. It removes rich results only; it "doesn't affect how the page ranks in Google web search" [G] (C12-009.8; S-R1-052).</li>
 <li><strong>Source ids:</strong> S-R1-052; S-R1-039</li>
 <li><strong>Last checked:</strong> 2026-12-06</li>
