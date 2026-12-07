@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>14 AI search and citations (v0.2)</title>
+<style>:root{--ink:#1d1f21;--muted:#5b616b;--paper:#faf8f4;--card:#fff;--line:#e3dfd6;--accent:#1f5fbf;--tint:#eef3fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:120rem;margin:0 auto;padding:2.5rem 2.5rem 4rem;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3.5rem}
+.rail{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:.875rem;line-height:1.4;padding-right:.25rem}
+.rail p{margin:0 0 .6rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.rail li{margin:0;max-width:none}
+.rail a{display:block;padding:.28rem 0 .28rem .8rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.rail li.l3 a{padding-left:1.6rem;font-size:.8rem}
+.rail a:hover,.rail a:focus{color:var(--accent)}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+main{min-width:0}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:2rem}
+header.doc h1{margin:0 0 .5rem;max-width:90ch}
+.meta{margin:0;color:var(--muted);font-size:.875rem}
+.pill{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:.05rem .6rem;font-weight:600;margin-right:.4rem}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:2.1rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;scroll-margin-top:1rem}
+h3{font-size:1.18rem;margin:2.2rem 0 .5rem;scroll-margin-top:1rem}
+h4{font-size:1.02rem;margin:1.5rem 0 .4rem}
+p,li,dd,dt{max-width:90ch}
+p{margin:0 0 1rem}
+ul,ol{padding-left:1.3rem;margin:0 0 1rem}
+li{margin:.25rem 0}
+a{color:var(--accent)}
+strong{font-weight:650}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;overflow-x:auto;max-width:none;font-size:.86rem;line-height:1.5}
+pre code{border:0;padding:0;background:none;overflow-wrap:normal}
+blockquote{margin:0 0 1rem;padding:.6rem 1rem;border-left:3px solid var(--accent);background:var(--tint);max-width:90ch}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+.tbl{overflow:auto;max-height:calc(100vh - 4rem);margin:0 0 1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+td{min-width:7rem;max-width:60ch}
+th{position:sticky;top:0;z-index:1;background:#f3f0ea;font-weight:650;white-space:nowrap;box-shadow:inset 0 -1px 0 var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--tint)}
+footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1100px){.wrap{display:block;max-width:56rem;padding:2rem 1.5rem 3.5rem}.rail{display:none}.tbl{max-height:none}th{position:static}}
+@media (max-width:640px){body{font-size:18px}.wrap{padding:1.5rem 1rem 3rem}h1{font-size:1.6rem}h2{font-size:1.3rem;margin-top:2.25rem}td{min-width:6rem}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents"><p>Contents</p><ol><li class="l2"><a href="#in-plain-words">In plain words</a></li><li class="l2"><a href="#how-this-chapter-grades-sources">How this chapter grades sources</a></li><li class="l3"><a href="#c14-001-eligibility-for-googles-generative-ai-features">C14-001 Eligibility for Google's generative AI features</a></li><li class="l3"><a href="#c14-002-search-console-generative-ai-control-include-or-exclude">C14-002 Search Console generative AI control (include or exclude)</a></li><li class="l3"><a href="#c14-003-preview-controls-nosnippet-max-snippet-data-nosnippet-noindex">C14-003 Preview controls (nosnippet, max-snippet, data-nosnippet, noindex)</a></li><li class="l3"><a href="#c14-004-google-extended-and-other-non-search-google-tokens">C14-004 Google-Extended and other non-Search Google tokens</a></li><li class="l3"><a href="#c14-005-search-crawlers-versus-training-crawlers-at-openai-perplexity-and-anthropic">C14-005 Search crawlers versus training crawlers at OpenAI, Perplexity and Anthropic</a></li><li class="l3"><a href="#c14-006-firewall-cdn-and-ip-allow-listing-for-ai-search-agents">C14-006 Firewall, CDN and IP allow-listing for AI search agents</a></li><li class="l3"><a href="#c14-007-main-content-in-the-raw-html-for-non-google-ai-crawlers">C14-007 Main content in the raw HTML for non-Google AI crawlers</a></li><li class="l3"><a href="#c14-008-bing-and-other-search-partners-behind-copilot-and-chatgpt">C14-008 Bing and other search partners behind Copilot and ChatGPT</a></li><li class="l3"><a href="#c14-009-how-google-selects-and-links-sources-in-ai-answers">C14-009 How Google selects and links sources in AI answers</a></li><li class="l3"><a href="#c14-010-covering-fan-out-questions-without-near-duplicate-pages">C14-010 Covering fan-out questions without near-duplicate pages</a></li><li class="l3"><a href="#c14-011-unique-first-hand-accurate-content">C14-011 Unique, first-hand, accurate content</a></li><li class="l3"><a href="#c14-012-citable-passages-direct-answers-statistics-and-sourced-statements">C14-012 Citable passages: direct answers, statistics and sourced statements</a></li><li class="l3"><a href="#c14-013-classic-ranking-versus-ai-citation">C14-013 Classic ranking versus AI citation</a></li><li class="l3"><a href="#c14-014-presence-on-third-party-platforms-and-brand-mentions">C14-014 Presence on third-party platforms and brand mentions</a></li><li class="l3"><a href="#c14-015-ai-search-myths-llmstxt-special-schema-chunking-writing-for-ai">C14-015 AI-search myths: llms.txt, special schema, chunking, writing for AI</a></li><li class="l3"><a href="#c14-016-measuring-ai-visibility-and-its-effect-on-clicks">C14-016 Measuring AI visibility and its effect on clicks</a></li><li class="l3"><a href="#c14-017-agentic-experiences-and-commerce-protocols">C14-017 Agentic experiences and commerce protocols</a></li></ol></nav>
+<main>
+<header class="doc"><h1>14 AI search and citations</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 14-ai-search.md</p></header>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Google's AI answers (AI Overviews and AI Mode) are built on top of normal Google Search: a page that can be indexed and shown with a snippet is eligible, and nothing special has to be added. Google now gives site owners a Search Console switch to leave these AI answers, and a report that counts clicks and impressions from them. ChatGPT, Perplexity and Claude each run a separate search crawler, and blocking that crawler (or letting a firewall block it) removes a site from their answers; their training crawlers are a separate choice. Ranking well helps, but in 2026 most pages cited in AI Overviews were not in the classic top 10, and big third-party platforms (YouTube, Reddit, Facebook) collect a large share of citations. Popular tactics such as llms.txt files, special schema or chopping text into small chunks are not used by Google. What still matters most is unique, accurate, useful content, open access for the right crawlers, and honest measurement.</p>
+<h2 id="how-this-chapter-grades-sources">How this chapter grades sources</h2>
+<ul>
+<li>Google documentation, the Search Central blog and Google's Search Console help are graded [G].</li>
+<li>OpenAI, Perplexity and Anthropic documents are graded [G] only where they describe their own crawlers and products (the same footing as Google describing its own crawlers). Any benefit or quality claim in them would be graded [V].</li>
+<li>No first-party Microsoft document was read in this wave. Bing and Copilot claims therefore rest on trade press [V] and on the 2025 US v. Google remedies record [T].</li>
+<li>Studies by tool vendors (for example the Ahrefs data studies and Vercel's network analysis) are graded [S] for their measured data. Advice given in the same articles is graded [V].</li>
+<li>House rules are graded [DM]. Where a house rule conflicts with outside evidence, both are recorded; Gate 1 decides.</li>
+</ul>
+<h3 id="c14-001-eligibility-for-googles-generative-ai-features">C14-001 Eligibility for Google's generative AI features</h3>
+<ul>
+<li><strong>What it is:</strong> The baseline that decides whether a page can appear at all in AI Overviews and AI Mode.</li>
+<li><strong>Mechanism:</strong> To be eligible to be shown in generative AI features on Google Search, a page must be indexed and eligible to be shown with a snippet [G] (C14-001.1; S-R3-001). Google states that meeting the technical requirements for Search, such as a crawlable page returning HTTP 200 with indexable content, covers search generally, including AI formats [G] (C14-001.2; S-R3-004). Google describes its generative AI features as rooted in its core Search ranking and quality systems [G] (C14-001.3; S-R3-001). A site that has chosen Exclude in the Search Console generative AI control does not appear, whatever its pages' quality (see C14-002) [G] (C14-001.4; S-R3-010).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Priority pages are indexed, return 200, are not blocked for Googlebot, carry no nosnippet, and the property's generative AI control is set to Include or inherits Include.</li>
+<li><strong>How to measure:</strong> House QA AI1.1 (indexed and snippet-eligible), AI1.2 (crawlable), AI1.3 (no noindex); URL Inspection in Search Console.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> The claim that a page needs extra "AI optimisation" to become eligible is a myth for Google (see C14-015). No conflict with house rules.</li>
+<li><strong>Sources:</strong> S-R3-001; S-R3-004; S-R3-010</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-002-search-console-generative-ai-control-include-or-exclude">C14-002 Search Console generative AI control (include or exclude)</h3>
+<ul>
+<li><strong>What it is:</strong> A property-level setting in Search Console that decides whether a site's links and content may appear in Google Search generative AI features.</li>
+<li><strong>Mechanism:</strong> The control offers three choices: include the site's links and content, exclude them, or inherit the value of the parent property [G] (C14-002.1; S-R3-010). If a site is excluded, links to it and its content will not appear in Search generative AI features [G] (C14-002.2; S-R3-010). By default a property inherits the control of its closest parent that has stopped inheriting, and otherwise that of its top-level domain property [G] (C14-002.3; S-R3-010). Content is excluded within 1–2 days after the control goes live, though some content can take longer because of caching [G] (C14-002.4; S-R3-010). Google states that this control does not affect generative AI model training and is not used as a ranking or inclusion signal for other parts of Google Search [G] (C14-002.5; S-R3-018).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Every property (domain and URL-prefix) that should earn AI citations is checked and set to, or inherits, Include; any Exclude is a recorded, deliberate decision.</li>
+<li><strong>How to measure:</strong> No house QA check exists yet. Proposed: read the control page for the domain property and each URL-prefix property and record the value.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate (proposed new check); seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> House gap [DM]: the house QA checklist and readiness framework have no check for this control, although an accidental Exclude on a parent property removes the whole site from AI answers. Gate 1 decides whether to add one.</li>
+<li><strong>Sources:</strong> S-R3-010; S-R3-018</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-003-preview-controls-nosnippet-max-snippet-data-nosnippet-noindex">C14-003 Preview controls (nosnippet, max-snippet, data-nosnippet, noindex)</h3>
+<ul>
+<li><strong>What it is:</strong> Page- and text-level robots directives that limit what Google may show or use from a page.</li>
+<li><strong>Mechanism:</strong> Google points site owners to nosnippet, data-nosnippet, max-snippet or noindex to manage what appears in AI formats [G] (C14-003.1; S-R3-004). Google's controls page lists max-snippet, data-nosnippet or nosnippet as the way to limit snippet length or exclude a specific passage from being used for grounding [G] (C14-003.2; S-R3-018). Google states that these page- and text-level preview controls govern how text snippets, images or previews appear in Google Search results, including in AI Overviews and AI Mode, and that nosnippet and max-snippet also let site owners keep content from being used as a direct input for those features [G] (C14-003.3; S-R3-018). A noindexed page fails the indexing requirement and so cannot appear in generative AI features [G] (C14-003.4; S-R3-001).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Money pages carry no nosnippet and no restrictive max-snippet; data-nosnippet is used only on passages that must not be quoted (for example prices that change or legal small print).</li>
+<li><strong>How to measure:</strong> House QA AI1.3, AI1.4, AI1.5, AI1.6.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Practical consequence (inference, not a Google statement): because one set of controls serves both, restricting snippets to stay out of AI answers also shortens or removes the classic snippet. No conflict with house rules.</li>
+<li><strong>Sources:</strong> S-R3-004; S-R3-018; S-R3-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-004-google-extended-and-other-non-search-google-tokens">C14-004 Google-Extended and other non-Search Google tokens</h3>
+<ul>
+<li><strong>What it is:</strong> A robots.txt product token that governs use of crawled content for Gemini models and grounding outside Search.</li>
+<li><strong>Mechanism:</strong> Google-Extended is a standalone product token, not a separate crawler; crawling is done by Googlebot, GoogleOther and other existing Google user agents [G] (C14-004.1; S-R3-008; S-R3-003). It controls whether content is used for training future foundation models behind Google's generative AI products and for grounding in those products, aside from Search and other Search services [G] (C14-004.2; S-R3-008). Google states that Google-Extended does not affect a site's inclusion in Google Search and is not used as a ranking signal in Google Search [G] (C14-004.3; S-R3-008). Google documents that the Google-CloudVertexBot crawler has no effect on Google Search or other products [G] (C14-004.4; S-R3-003).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The Google-Extended decision is taken as a content-licensing decision for Gemini and Vertex AI grounding, never as a lever for AI Overviews or AI Mode.</li>
+<li><strong>How to measure:</strong> House QA AI1.7 (do not block or unblock Google-Extended as an AI Overview fix).</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Myth: "blocking Google-Extended removes a site from AI Overviews" or "allowing it boosts AI Overview citations" (C14-004.3). No conflict with house rules.</li>
+<li><strong>Sources:</strong> S-R3-008; S-R3-003</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-005-search-crawlers-versus-training-crawlers-at-openai-perplexity-and-anthropic">C14-005 Search crawlers versus training crawlers at OpenAI, Perplexity and Anthropic</h3>
+<ul>
+<li><strong>What it is:</strong> Each major AI assistant runs separate agents for search indexing, model training and user-triggered fetches, each with its own robots.txt token.</li>
+<li><strong>Mechanism:</strong> OpenAI states that its OAI-SearchBot and GPTBot settings are independent of each other [G] (C14-005.1; S-R3-005). Sites opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though they can still appear as navigational links [G] (C14-005.2; S-R3-005). GPTBot crawls content that may be used to train OpenAI's foundation models, and disallowing it signals that content should not be used for training [G] (C14-005.3; S-R3-005). OpenAI documents a further agent, OAI-AdsBot, that visits landing pages submitted as ChatGPT ads to check policy compliance [G] (C14-005.4; S-R3-005). PerplexityBot is designed to surface and link websites in Perplexity search results and is not used to crawl content for AI foundation models; Perplexity-User fetches pages when a user asks a question [G] (C14-005.5; S-R3-006). Anthropic documents ClaudeBot for training data, Claude-User for user-initiated requests and Claude-SearchBot for search; disabling Claude-SearchBot may reduce a site's visibility and accuracy in Claude's search results [G] (C14-005.6; S-R3-007). As of October 30, 2026, Anthropic recognises a machine-readable signal through which site owners can state whether content may be used to train AI models [G] (C14-005.7; S-R3-007).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> OAI-SearchBot, PerplexityBot, Claude-SearchBot and the user-triggered agents are allowed on all public pages; the training crawlers (GPTBot, ClaudeBot, Google-Extended) are allowed or blocked as one written business decision.</li>
+<li><strong>How to measure:</strong> House QA AI2.1 (OAI-SearchBot), AI2.2 (PerplexityBot), AI2.3 (Claude-SearchBot), AI2.4 (Claude-User), AI2.6 (training crawlers separate), AI2.7 (user-triggered fetchers); read robots.txt and test each token.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Myth: "blocking GPTBot keeps a site out of ChatGPT search" (C14-005.1, C14-005.2: separate tokens). House gap [DM]: the house checks do not name OAI-AdsBot or Anthropic's general no-training signal; Gate 1 decides whether to add them.</li>
+<li><strong>Sources:</strong> S-R3-005; S-R3-006; S-R3-007</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-006-firewall-cdn-and-ip-allow-listing-for-ai-search-agents">C14-006 Firewall, CDN and IP allow-listing for AI search agents</h3>
+<ul>
+<li><strong>What it is:</strong> Network-level access for AI search crawlers, which robots.txt alone does not guarantee.</li>
+<li><strong>Mechanism:</strong> OpenAI states that to make a website eligible for ChatGPT search, the site must allow OAI-SearchBot and the host or content delivery network must allow traffic from OpenAI's published searchbot IP addresses [G] (C14-006.1; S-R3-015). Perplexity states that sites behind a web application firewall may need to explicitly allow its bots, and gives allow rules that skip firewall features including Super Bot Fight Mode rules [G] (C14-006.2; S-R3-006). Anthropic warns that blocking its IP addresses may not work correctly or persistently as an opt-out, because it stops the crawler reading robots.txt [G] (C14-006.3; S-R3-007).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Firewall and CDN bot rules let the named search agents through (verified by published IP ranges, not by user-agent string alone), and AI agents receive the same content as users.</li>
+<li><strong>How to measure:</strong> House QA T2.6 (CDN/WAF does not block crawlers), AI2.8 (IP verification), AI2.9 (no different content for AI bots); server logs showing 200 responses to the named agents.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> House AI2.9 (serve AI bots the same content) is graded [V] in the house checklist; this wave found no operator document on cloaking for AI agents, so it stays a house rule [DM].</li>
+<li><strong>Sources:</strong> S-R3-015; S-R3-006; S-R3-007</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-007-main-content-in-the-raw-html-for-non-google-ai-crawlers">C14-007 Main content in the raw HTML for non-Google AI crawlers</h3>
+<ul>
+<li><strong>What it is:</strong> Whether the text that should be cited is present in the server's HTML, not only after JavaScript runs.</li>
+<li><strong>Mechanism:</strong> Vercel's analysis of its own network found that none of the major AI crawlers rendered JavaScript at the time of measurement [S] (C14-007.1; S-R3-014). In the month measured, GPTBot made 569 million requests and Claude's crawler 370 million, about 20% of Googlebot's 4.5 billion requests in the same period [S] (C14-007.2; S-R3-014). Google's generative AI features base their responses on high-quality pages from the Google Search index, so for Google the normal Googlebot crawl and rendering apply [G] (C14-007.3; S-R3-017).</li>
+<li><strong>Strength:</strong> likely</li>
+<li><strong>What good looks like:</strong> Headings, answers, prices, contact data and FAQ text are in the initial HTML response (server-side rendering or static output).</li>
+<li><strong>How to measure:</strong> House QA T2.1 (content in raw HTML), T2.3 (server-side rendering); framework D7.4 (citable passages in plain HTML); compare raw HTML with rendered DOM.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate; landingpage-built</li>
+<li><strong>Myths and conflicts:</strong> The Vercel data date from December 2024 (foundational); crawler behaviour may have changed since, and no 2025–26 re-measurement was read. No conflict with house rules.</li>
+<li><strong>Sources:</strong> S-R3-014; S-R3-017</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-008-bing-and-other-search-partners-behind-copilot-and-chatgpt">C14-008 Bing and other search partners behind Copilot and ChatGPT</h3>
+<ul>
+<li><strong>What it is:</strong> The dependence of non-Google AI assistants on third-party search indexes, chiefly Bing.</li>
+<li><strong>Mechanism:</strong> A Microsoft witness testified in the 2025 US v. Google remedies case that Copilot relies heavily on how Bing ranks results, so the quality of the Bing index determines the ordering of the citations going into Copilot [T] (C14-008.1; S-R3-021). Trade press reports, citing an unnamed source, that Bing Webmaster Tools is testing in a very limited beta an AI Performance report that shows how often Copilot cited a site and across how many pages, but not clicks from those citations [V] (C14-008.2; S-R3-019). OpenAI's help page says ChatGPT search sometimes partners with other search providers and then rewrites the user's question into targeted queries sent to those providers, without naming them [G] (C14-008.3; S-R3-015). The remedies opinion records testimony from an OpenAI witness that quality issues with third-party search providers compelled OpenAI to build its own search index [T] (C14-008.4; S-R3-021). Seer Interactive found that more than 87% of ChatGPT search citations matched Bing's top 20 organic results, against 56% for Google (one study, published 6 February 2025) [S] (C14-008.5; S-R3-022). Microsoft says Copilot and its other AI experiences are powered by Bing's search index [G] (C14-008.6; S-R3-027).</li>
+<li><strong>Strength:</strong> likely</li>
+<li><strong>What good looks like:</strong> The site is verified in Bing Webmaster Tools, its sitemap is submitted there, IndexNow is set up where the platform supports it, and priority pages are found on Bing for their main query.</li>
+<li><strong>How to measure:</strong> House QA AI3.1 (Bing Webmaster Tools verified), AI3.2 (Bing sitemap), AI3.3 (IndexNow), AI3.4 and V1.3 (findable on Bing); framework D7.2.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate; seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Conflict [DM] vs [G]: the house framework D7.2 states as Google-grade fact that "ChatGPT search runs on Bing's index"; the OpenAI page read in this wave names no provider (C14-008.3), and trial testimony says OpenAI built its own index (C14-008.4), so "runs on Bing's index" is at best outdated; Bing visibility may still feed ChatGPT through the unnamed partners, which is unproven. The Copilot link to Bing is supported by testimony (C14-008.1). House AI3.4's 87% ChatGPT–Bing citation overlap is confirmed at the source (C14-008.5); it is one study, on data older than the 2025 testimony that OpenAI built its own index (C14-008.4). Gate 1 decides the grade.</li>
+<li><strong>Sources:</strong> S-R3-021; S-R3-019; S-R3-015; S-R3-022; S-R3-027</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-009-how-google-selects-and-links-sources-in-ai-answers">C14-009 How Google selects and links sources in AI answers</h3>
+<ul>
+<li><strong>What it is:</strong> The pipeline from the Search index to the links shown in AI Overviews and AI Mode.</li>
+<li><strong>Mechanism:</strong> Google states that its generative AI features use a customized Gemini model integrated with its core web ranking, information retrieval and quality systems, based on pages from the Google Search index [G] (C14-009.1; S-R3-017). Google describes retrieval-augmented generation (grounding) that uses its core ranking systems to retrieve pages, plus query fan-out, which issues related queries to fetch more results [G] (C14-009.2; S-R3-001). Responses are grounded in and checked against reliable sources such as web results, data feeds and Google's Knowledge Graph to check whether claims are supported [G] (C14-009.3; S-R3-017). To choose which supporting links to show, Google balances relevance and quality signals from Search ranking with a clear layout and a diverse set of helpful sources [G] (C14-009.4; S-R3-017). The remedies opinion found that Google grounds its Gemini models with a proprietary technology called FastSearch, based on RankEmbed ranking signals, which generates abbreviated, ranked web results for a model [T] (C14-009.5; S-R3-021). FastSearch delivers results faster than Search because it retrieves fewer documents, and its quality is lower than Search's fully ranked results [T] (C14-009.6; S-R3-021). The opinion also records that the Search team post-trains Gemini; one such model, MAGIT, fine-tunes the Gemini base model to produce text in the format AI Overviews need, and is trained on Search data [T] (C14-009.7; S-R3-021). Project Magi, which brought generative AI ideas into Search, eventually became AI Overviews [T] (C14-009.8; S-R3-021).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Pages that would rank for the main query and its sub-questions, carry facts that agree with other reliable sources and the Knowledge Graph, and stand out from the other candidate sources.</li>
+<li><strong>How to measure:</strong> No single house check; covered indirectly by C14-010, C14-011 and C14-013 checks.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate; seo-corpus-gate</li>
+<li><strong>Myths and conflicts:</strong> Caution [T]: the opinion says Google uses FastSearch to ground its Gemini models and that the technology sits inside the Vertex AI grounding offering for third parties; it does not say in so many words that AI Overviews use FastSearch. Linking FastSearch's smaller, lower-quality result set to the gap between AI Overview citations and the top 10 (C14-013) is a hypothesis, not a finding. Page reference: the MAGIT passage sits on page 159 by the filed-page header of the local snapshot; a coordinator note cited page 161.</li>
+<li><strong>Sources:</strong> S-R3-017; S-R3-001; S-R3-021</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-010-covering-fan-out-questions-without-near-duplicate-pages">C14-010 Covering fan-out questions without near-duplicate pages</h3>
+<ul>
+<li><strong>What it is:</strong> Answering the related sub-questions an AI system asks on the user's behalf, on the pages that already own the topic.</li>
+<li><strong>Mechanism:</strong> Google defines query fan-out as a set of concurrent, related queries generated by the model to fetch more results for the user's query [G] (C14-010.1; S-R3-001). Google warns that creating separate content for every variation of how people search, including fan-out queries, primarily to manipulate rankings or AI responses violates its scaled content abuse policy [G] (C14-010.2; S-R3-001). Ahrefs advises optimising for fan-out queries [V] (C14-010.3; S-R3-016).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Each topic page answers its likely sub-questions in its own sections (cost, process, timing, comparison, risks), and no thin pages exist that only restate one fan-out variation.</li>
+<li><strong>How to measure:</strong> House QA C2.21 (answer fan-out sub-questions), C2.22 (no near-duplicate fan-out pages); framework D2.5 (fan-out coverage).</li>
+<li><strong>How to act:</strong> seo-corpus-gate; geo-hub-matrix; seo-sitemap</li>
+<li><strong>Myths and conflicts:</strong> Conflict [V] vs [G]: vendor advice to "optimise for fan-out queries" (C14-010.3) is safe only inside existing pages; as separate pages it runs into Google's scaled-abuse warning (C14-010.2). House rules C2.21 and C2.22 already match Google.</li>
+<li><strong>Sources:</strong> S-R3-001; S-R3-016</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-011-unique-first-hand-accurate-content">C14-011 Unique, first-hand, accurate content</h3>
+<ul>
+<li><strong>What it is:</strong> Content that adds something the other candidate sources do not, and whose facts can be corroborated.</li>
+<li><strong>Mechanism:</strong> Google states that creating content people find unique, compelling and useful will likely influence a site's presence in generative AI search in the long run more than any other suggestion in its guide [G] (C14-011.1; S-R3-001). Google's core ranking systems focus on high-quality content while other systems block spam, and its generative AI features depend on both [G] (C14-011.2; S-R3-001). Google's 2025 guidance tells site owners to focus on unique, satisfying content for their visitors [G] (C14-011.3; S-R3-004). Google says each response is grounded in and checked against reliable sources such as web results, data feeds and its Knowledge Graph to see whether its claims are supported, which puts a premium on facts that agree with those sources (see C14-009.3) [G] (C14-011.4; S-R3-017).</li>
+<li><strong>Strength:</strong> likely</li>
+<li><strong>What good looks like:</strong> Own numbers, prices, process details, photos and named experts; facts that match official sources; no commodity text that any competitor could have written.</li>
+<li><strong>How to measure:</strong> House QA content and E-E-A-T checks (chapters 5 and 6 of this compendium); framework D7.3 (entity clarity).</li>
+<li><strong>How to act:</strong> eeat-question-register; seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Google itself words this as "likely", not as a guaranteed effect. No conflict with house rules.</li>
+<li><strong>Sources:</strong> S-R3-001; S-R3-004; S-R3-017</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-012-citable-passages-direct-answers-statistics-and-sourced-statements">C14-012 Citable passages: direct answers, statistics and sourced statements</h3>
+<ul>
+<li><strong>What it is:</strong> Writing passages that an AI system can lift and quote correctly.</li>
+<li><strong>Mechanism:</strong> The GEO paper (KDD 2024) reports that its optimisation methods boosted visibility by up to 40% in generative engine responses on its benchmark, with effects varying by domain [S] (C14-012.1; S-R3-012). Google states there is no requirement to break content into tiny pieces for AI, because its systems understand multiple topics on a page [G] (C14-012.2; S-R3-001). Google also states that site owners do not need to write in a specific way just for generative AI search [G] (C14-012.3; S-R3-001). A study of 1.2 million ChatGPT answers and 18,012 citations found that 44.2% of citations come from the first 30% of a page's content (published 18 February 2026) [S] (C14-012.4; S-R3-023). Microsoft advises not hiding important answers in tabs or expandable menus, because AI systems may not render hidden content [G] (C14-012.5; S-R3-027). Zyppy's citation-factor review scores 'answer near the top' 8.8 out of 10 [S] (C14-012.6; S-R3-030).</li>
+<li><strong>Strength:</strong> weak</li>
+<li><strong>What good looks like:</strong> Each section opens with a clear answer in plain sentences, numbers carry their source and date, and sections still make sense when read alone; written for readers first.</li>
+<li><strong>How to measure:</strong> House QA C2.1 (direct answer in first sentence), C2.2 (40–50-word answer capsule), C2.3 (answer in first ~30%), C2.5 (sections survive lifting); framework D7.4.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate; landingpage-built</li>
+<li><strong>Myths and conflicts:</strong> Conflict [DM] vs [G]: house C2.2 (40–50-word capsule, graded [S] in the house checklist) and the house SERP criterion C21 (2–3-sentence answer plus FAQ blocks for AI Overview citation) read as AI-specific formatting rules, while Google says chunking and AI-specific writing are not needed (C14-012.2, C14-012.3). Direct answers remain good for readers; the claim that the format causes Google citations is not supported. The GEO evidence is a 2023–24 lab benchmark (foundational), not a live-engine study. The house C2.3 basis (44.2% of ChatGPT citations from the first third of a page) is confirmed at the source (C14-012.4); it is a position finding for ChatGPT, not proof that a fixed answer-capsule format causes citations.</li>
+<li><strong>Sources:</strong> S-R3-012; S-R3-001; S-R3-023; S-R3-027; S-R3-030</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-013-classic-ranking-versus-ai-citation">C14-013 Classic ranking versus AI citation</h3>
+<ul>
+<li><strong>What it is:</strong> How far a top-10 ranking predicts being cited in an AI Overview.</li>
+<li><strong>Mechanism:</strong> Google states that its AI features retrieve pages using its core Search ranking systems [G] (C14-013.1; S-R3-001). An Ahrefs study of 863,000 SERPs and 4 million cited URLs (published March 2, 2026) found that 37.9% of URLs cited in AI Overviews also appeared within the first 10 result blocks [S] (C14-013.2; S-R3-016). The same study reports that its earlier measurement, from July 2025, had found 76% [S] (C14-013.3; S-R3-016). In that study about 36.7% of cited URLs ranked outside the top 100, and YouTube made up 18.2% of those [S] (C14-013.4; S-R3-016). seoClarity found at least one overlap between AI Overview citations and the top 20 organic results for 94% of 362,000 keywords, yet 44% of AI Overview citations came from URLs outside the top 20 [S] (C14-013.5; S-R3-029). Zyppy cites Ahrefs' finding that 38% of AI Overview citations come from the top 10 Google results [S] (C14-013.6; S-R3-030).</li>
+<li><strong>Strength:</strong> likely</li>
+<li><strong>What good looks like:</strong> Ranking work continues, and AI citation is tracked as its own outcome rather than assumed from rankings.</li>
+<li><strong>How to measure:</strong> House QA AI4.1 (do not promise page 1 equals citation); framework D7; a dated prompt baseline (V1.6).</li>
+<li><strong>How to act:</strong> seo_readiness; seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Myth: "rank in the top 10 and you will be cited" (C14-013.2). Possible explanation, not established: fan-out queries (C14-010.1) and a smaller grounding result set (C14-009.6) would both pull citations beyond the classic top 10 [T, hypothesis]. Correction 2026-12-06: the seoClarity figure used in practice (97% of citations from top-20 pages) is not on the current seoClarity page, which now reports 94% keyword overlap and 44% of citations from outside the top 20 (C14-013.5); these current figures fit the Ahrefs data (C14-013.6). House AI4.1 matches the evidence.</li>
+<li><strong>Sources:</strong> S-R3-001; S-R3-016; S-R3-021; S-R3-029; S-R3-030</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-014-presence-on-third-party-platforms-and-brand-mentions">C14-014 Presence on third-party platforms and brand mentions</h3>
+<ul>
+<li><strong>What it is:</strong> Being discussed and shown on the sites that AI answers cite most, beyond one's own website.</li>
+<li><strong>Mechanism:</strong> Google states that its generative AI features can show what is being said about products and services across the web, including blogs, videos and forum discussions, but that seeking inauthentic mentions is not as helpful as it might seem [G] (C14-014.1; S-R3-001). An Ahrefs study of 75,000 brands (December 12, 2025) found YouTube mentions had the strongest correlation with AI visibility (about 0.737) across ChatGPT, AI Mode and AI Overviews, with branded web mentions at 0.66–0.71 [S] (C14-014.2; S-R3-013). In that study the number of site pages showed almost no relationship with AI visibility (about 0.194), and the authors note that correlation is not causation [S] (C14-014.3; S-R3-013). Ahrefs' November 2026 ranking of the domains most cited in US AI Overviews gives YouTube 24.5%, Reddit 18.1% and Facebook 12.4% of citations among the top sources [S] (C14-014.4; S-R3-020). In Pew's March 2025 panel, Wikipedia, YouTube and Reddit together made up 15% of the sources cited in Google's AI summaries [S] (C14-014.5; S-R3-011).</li>
+<li><strong>Strength:</strong> likely</li>
+<li><strong>What good looks like:</strong> Real presence where buyers already look (own YouTube videos, genuine forum answers, directory and review profiles, press mentions), a consistent brand name and description everywhere, and no paid or fake mentions.</li>
+<li><strong>How to measure:</strong> House QA AI4.2 (third parties outrank), AI4.3 (YouTube), AI4.4 (Reddit context-shaping), AI4.5 (brand-mention baseline), AI4.6 (citation composition), AI4.7 (brand disambiguation), O5.1–O5.5; framework D7.5.</li>
+<li><strong>How to act:</strong> eeat-question-register; seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Conflict [DM] vs [S]: house material names branded web mentions (about 0.66) as the strongest factor; the December 2025 data now rank YouTube mentions higher (C14-014.2). A house figure of 0.22 for backlinks was not found in the snapshot read. Myth: "more pages raise AI visibility" (C14-014.3). Chapter 15 (off-site channels, R4) holds the channel decisions.</li>
+<li><strong>Sources:</strong> S-R3-001; S-R3-013; S-R3-020; S-R3-011</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-015-ai-search-myths-llmstxt-special-schema-chunking-writing-for-ai">C14-015 AI-search myths: llms.txt, special schema, chunking, writing for AI</h3>
+<ul>
+<li><strong>What it is:</strong> Popular "AI optimisation" tactics that Google says its Search does not use.</li>
+<li><strong>Mechanism:</strong> Google states that site owners do not need to create new machine-readable files, AI text files, markup or Markdown to appear in Google Search, including its generative AI capabilities, because Google Search does not use them; this explicitly covers llms.txt [G] (C14-015.1; S-R3-001). Google states that structured data is not required for generative AI search and that there is no special schema.org markup to add, while structured data remains useful for rich results [G] (C14-015.2; S-R3-001). Google states there is no requirement to chunk content and no need to rewrite content just for AI systems, including chasing long-tail keyword variations [G] (C14-015.3; S-R3-001). Google-Extended has no effect on inclusion or ranking in Google Search (see C14-004.3) [G] (C14-015.4; S-R3-008). Ahrefs tracked 1,885 pages that added schema and found no major uplift in AI citations on any platform (11 May 2026) [S] (C14-015.5; S-R3-024). Ahrefs also found that 97% of about 38,000 domains with a valid llms.txt file saw no requests for it in May 2026 [S] (C14-015.6; S-R3-025). Zyppy scores llms.txt 2 out of 10, finding no credible evidence that it influences AI citations, and scores structured data 5.6, noting that most studies of schema find a positive relationship with citations [S] (C14-015.7; S-R3-030). Microsoft's AI-search guidance says schema helps search engines and AI systems understand content and does not mention llms.txt [G] (C14-015.8; S-R3-027).</li>
+<li><strong>Strength:</strong> myth</li>
+<li><strong>What good looks like:</strong> No effort spent on llms.txt, AI-only markup or AI-only rewrites for Google; structured data kept for rich results and entity clarity.</li>
+<li><strong>How to measure:</strong> House QA AI1.8 (llms.txt), Appendix A myth rows; house SERP criteria C18 and C21.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Conflict [DM] vs [G]: the house SERP criteria C18 (FAQPage schema) and C21 (FAQ blocks for AI Overview citation readiness) present schema and FAQ formatting as AI-citation levers; Google says no special markup is needed (C14-015.2). Wording conflict [DM] vs [G]: house AI1.8 says "Do not create an llms.txt"; Google says it is not needed and not used, not that it harms. Scope note: Google's statements cover Google only; no first-party OpenAI, Perplexity or Anthropic statement on llms.txt was read in this wave, and Microsoft's AI-search guidance does not mention it (C14-015.8). Conflict [S] vs [S]: Ahrefs saw no citation uplift after pages added schema (C14-015.5), while Zyppy reads most studies as showing a positive relationship (C14-015.7). Gate 1 decides.</li>
+<li><strong>Sources:</strong> S-R3-001; S-R3-008; S-R3-024; S-R3-025; S-R3-030; S-R3-027</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-016-measuring-ai-visibility-and-its-effect-on-clicks">C14-016 Measuring AI visibility and its effect on clicks</h3>
+<ul>
+<li><strong>What it is:</strong> The reports and baselines that show whether AI answers bring or take traffic.</li>
+<li><strong>Mechanism:</strong> Search Console's generative AI performance report shows clicks, impressions and click-through rate for AI Overviews and AI Mode, and as of August 31, 2026 had been rolled out to all properties worldwide [G] (C14-016.1; S-R3-009). The report can be filtered by "Web: text-based" and "Web: multimodal", draws on the Web search type, and counts two results from the same site in one answer as a single impression [G] (C14-016.2; S-R3-009). Google suggests using Compare mode to see which pages receive traffic consistently and Insights query groups to see what people searched before a site appeared in AI Overviews [G] (C14-016.3; S-R3-001). Trade press reports that Bing Webmaster Tools' AI Performance report counts Copilot citations and cited pages but not clicks [V] (C14-016.4; S-R3-019). In Pew's March 2025 panel of 900 US adults, users who saw an AI summary clicked a traditional result in 8% of visits, against 15% without a summary, and clicked a link inside the summary in 1% of visits [S] (C14-016.5; S-R3-011). Sessions ended on 26% of pages with an AI summary against 16% without [S] (C14-016.6; S-R3-011). Google states that clicks from results pages with AI Overviews are higher quality, with users more likely to spend more time on the site, but gives no figures in the post read [G] (C14-016.7; S-R3-004). Bing Webmaster Tools added an AI Performance report in public preview on 10 February 2026; it shows how often a site's content is cited in AI answers, which URLs are cited and the queries behind them [G] (C14-016.8; S-R3-026). Seer found that being cited in an AI Overview brings 35% more organic clicks and 91% more paid clicks than not being cited (published 4 November 2025) [S] (C14-016.9; S-R4-044).</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> A monthly read of the Search Console generative AI report and the Bing AI Performance report, a dated set of buyer prompts checked in ChatGPT, Perplexity, Copilot and AI Mode, and enquiry tracking that does not assume classic click-through rates.</li>
+<li><strong>How to measure:</strong> House QA V1.6 (AI-citation baseline), V1.7 (generative AI performance report).</li>
+<li><strong>How to act:</strong> seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Conflict [DM] vs [G]: house V1.7 describes the Search Console report as "launched June 2026, impressions only, blended in Web"; Google's help page says it shows clicks, impressions and CTR, has its own text and multimodal filters, and reached all properties by August 31, 2026 (C14-016.1, C14-016.2). The June date was not confirmed. Conflict [S] vs [G]: Pew measured fewer clicks when an AI summary appears (C14-016.5), while Google claims better click quality without data (C14-016.7); both can be true, and neither is shown to clients as a forecast.</li>
+<li><strong>Sources:</strong> S-R3-009; S-R3-001; S-R3-019; S-R3-011; S-R3-004; S-R3-026; S-R4-044</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c14-017-agentic-experiences-and-commerce-protocols">C14-017 Agentic experiences and commerce protocols</h3>
+<ul>
+<li><strong>What it is:</strong> Readiness for AI agents that act for users (booking, comparing, buying) rather than only answering.</li>
+<li><strong>Mechanism:</strong> Google's guide says browser agents may access a website by analysing screenshots, inspecting the DOM structure and interpreting the accessibility tree [G] (C14-017.1; S-R3-001). Google names protocols such as the Universal Commerce Protocol (UCP) as emerging and set to let Search agents do more, and points businesses for which this is relevant, and that have extra time, to agent-friendly website practices [G] (C14-017.2; S-R3-001).</li>
+<li><strong>Strength:</strong> weak</li>
+<li><strong>What good looks like:</strong> Clean, accessible markup, forms with proper labels, and key facts (prices, availability, contact) readable without interaction; protocol work only when relevant to the business.</li>
+<li><strong>How to measure:</strong> No house QA check (gap); accessibility checks cover part of it.</li>
+<li><strong>How to act:</strong> landingpage-built; seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> House gap [DM]: no house check covers agentic access. Google frames this as optional and emerging, so it is low priority for service businesses.</li>
+<li><strong>Sources:</strong> S-R3-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<footer class="doc">v0.2, 2026-12-06 · HTML twin of 14-ai-search.md · built 06.12.2026 14:35</footer>
+</main>
+</div>
+<script>(function(){var links=[].slice.call(document.querySelectorAll('.rail a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+function mark(id){links.forEach(function(a){a.classList.toggle('on',a===map[id])});var a=map[id];if(a&&a.scrollIntoView){var r=a.getBoundingClientRect(),n=a.closest('.rail').getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)a.scrollIntoView({block:'nearest'})}}
+function pick(){var cur=heads[0];for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=120)cur=heads[i];else break}if(cur)mark(cur.id)}
+new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'}).observe(document.body);
+heads.forEach(function(h){new IntersectionObserver(pick,{rootMargin:'-0px 0px -70% 0px'}).observe(h)});pick();})();</script>
+</body>
+</html>

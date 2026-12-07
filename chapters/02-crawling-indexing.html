@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>02 Crawling, indexing and rendering (v0.2)</title>
+<style>:root{--ink:#1d1f21;--muted:#5b616b;--paper:#faf8f4;--card:#fff;--line:#e3dfd6;--accent:#1f5fbf;--tint:#eef3fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:120rem;margin:0 auto;padding:2.5rem 2.5rem 4rem;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3.5rem}
+.rail{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:.875rem;line-height:1.4;padding-right:.25rem}
+.rail p{margin:0 0 .6rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.rail li{margin:0;max-width:none}
+.rail a{display:block;padding:.28rem 0 .28rem .8rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.rail li.l3 a{padding-left:1.6rem;font-size:.8rem}
+.rail a:hover,.rail a:focus{color:var(--accent)}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+main{min-width:0}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:2rem}
+header.doc h1{margin:0 0 .5rem;max-width:90ch}
+.meta{margin:0;color:var(--muted);font-size:.875rem}
+.pill{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:.05rem .6rem;font-weight:600;margin-right:.4rem}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:2.1rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;scroll-margin-top:1rem}
+h3{font-size:1.18rem;margin:2.2rem 0 .5rem;scroll-margin-top:1rem}
+h4{font-size:1.02rem;margin:1.5rem 0 .4rem}
+p,li,dd,dt{max-width:90ch}
+p{margin:0 0 1rem}
+ul,ol{padding-left:1.3rem;margin:0 0 1rem}
+li{margin:.25rem 0}
+a{color:var(--accent)}
+strong{font-weight:650}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;overflow-x:auto;max-width:none;font-size:.86rem;line-height:1.5}
+pre code{border:0;padding:0;background:none;overflow-wrap:normal}
+blockquote{margin:0 0 1rem;padding:.6rem 1rem;border-left:3px solid var(--accent);background:var(--tint);max-width:90ch}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+.tbl{overflow:auto;max-height:calc(100vh - 4rem);margin:0 0 1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+td{min-width:7rem;max-width:60ch}
+th{position:sticky;top:0;z-index:1;background:#f3f0ea;font-weight:650;white-space:nowrap;box-shadow:inset 0 -1px 0 var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--tint)}
+footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1100px){.wrap{display:block;max-width:56rem;padding:2rem 1.5rem 3.5rem}.rail{display:none}.tbl{max-height:none}th{position:static}}
+@media (max-width:640px){body{font-size:18px}.wrap{padding:1.5rem 1rem 3rem}h1{font-size:1.6rem}h2{font-size:1.3rem;margin-top:2.25rem}td{min-width:6rem}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents"><p>Contents</p><ol><li class="l2"><a href="#in-plain-words">In plain words</a></li><li class="l3"><a href="#c02-001-minimum-technical-requirements">C02-001 Minimum technical requirements</a></li><li class="l3"><a href="#c02-002-robotstxt-controls-crawling-not-indexing">C02-002 robots.txt controls crawling, not indexing</a></li><li class="l3"><a href="#c02-003-noindex">C02-003 noindex</a></li><li class="l3"><a href="#c02-004-xml-sitemaps">C02-004 XML sitemaps</a></li><li class="l3"><a href="#c02-005-canonical-addresses">C02-005 Canonical addresses</a></li><li class="l3"><a href="#c02-006-redirects">C02-006 Redirects</a></li><li class="l3"><a href="#c02-007-status-codes-and-soft-404s">C02-007 Status codes and soft 404s</a></li><li class="l3"><a href="#c02-008-crawlable-links">C02-008 Crawlable links</a></li><li class="l3"><a href="#c02-009-javascript-and-rendering">C02-009 JavaScript and rendering</a></li><li class="l3"><a href="#c02-010-mobile-first-indexing">C02-010 Mobile-first indexing</a></li><li class="l3"><a href="#c02-011-hreflang">C02-011 hreflang</a></li><li class="l3"><a href="#c02-012-crawl-budget-and-crawl-myths">C02-012 Crawl budget and crawl myths</a></li><li class="l3"><a href="#c02-013-url-structure">C02-013 URL structure</a></li></ol></nav>
+<main>
+<header class="doc"><h1>02 Crawling, indexing and rendering</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 02-crawling-indexing.md</p></header>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Google can only rank what it can reach, read and store. Robots rules control crawling, the noindex rule controls indexing, and canonicals, redirects and sitemaps tell Google which address to keep. Google indexes the phone version of a page and runs JavaScript later, in a second step. This area is well documented by Google and can be tested in Search Console, so confidence is high. What to do: check status codes, robots rules, canonicals and links before every launch, and keep the sitemap clean.</p>
+<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [DM] house rule (house QA checklist v2.1, house ranking-criteria playbook, house page-build rule register). Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
+<h3 id="c02-001-minimum-technical-requirements">C02-001 Minimum technical requirements</h3>
+<ul>
+<li><strong>What it is:</strong> A page must be public, reachable by Googlebot, return a success code and carry indexable content before it can rank [G] (C02-001.1; S-R1-053).</li>
+<li><strong>Mechanism:</strong> "Google only indexes pages on the web that are accessible to the public and which don't block our crawler, Googlebot, from crawling them." [G] (C02-001.2; S-R1-053) "The page works, meaning that Google receives an HTTP 200 (success) status code." [G] (C02-001.3; S-R1-053) "Google Search works in three stages, and not all pages make it through each stage" [G] (C02-001.4; S-R1-006).</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The canonical address returns a 200 success code [DM] (C02-001.5; house QA checklist v2.1 T1.1).</li>
+<li><strong>How to measure:</strong> "To check how Google sees your page, use the URL Inspection Tool in Search Console." [G] (C02-001.6; S-R1-007)</li>
+<li><strong>QA check:</strong> T1.1; T1.2; T1.4; V1.1 (house QA sources)</li>
+<li><strong>How to act:</strong> Run URL Inspection on every new page after release [DM] (C02-001.7; house QA checklist v2.1 V1.1). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: meeting the requirements guarantees indexing. "Indexing isn't guaranteed; not every page that Google processes will be indexed." [G] (C02-001.8; S-R1-006)</li>
+<li><strong>Source ids:</strong> S-R1-053; S-R1-006; S-R1-007</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-002-robotstxt-controls-crawling-not-indexing">C02-002 robots.txt controls crawling, not indexing</h3>
+<ul>
+<li><strong>What it is:</strong> robots.txt tells crawlers which addresses not to fetch; it does not keep a page out of the index [G] (C02-002.1; S-R1-016).</li>
+<li><strong>Mechanism:</strong> "A page that's disallowed in robots.txt can still be indexed if linked to from other sites." [G] (C02-002.2; S-R1-016) robots.txt "is not a mechanism for keeping a web page out of Google." [G] (C02-002.3; S-R1-016) "Pages that are blocked by robots.txt are unlikely to show in Google Search results." [G] (C02-002.4; S-R1-053)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> robots.txt does not block the page or the files it needs to render [DM] (C02-002.5; house QA checklist v2.1 T1.2).</li>
+<li><strong>How to measure:</strong> No firewall or delivery-network rule blocks a crawler that robots.txt allows [DM] (C02-002.6; house QA checklist v2.1 T2.6).</li>
+<li><strong>QA check:</strong> T1.2; T2.6 (house QA sources)</li>
+<li><strong>How to act:</strong> To keep a page out of results, use noindex, not robots.txt [G] (C02-002.7; S-R1-016). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: blocking a page in robots.txt removes it from Google. Google says "To keep a web page out of Google, block indexing with <code>noindex</code> or password-protect the page." [G] (C02-002.8; S-R1-016)</li>
+<li><strong>Source ids:</strong> S-R1-016; S-R1-053</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-003-noindex">C02-003 noindex</h3>
+<ul>
+<li><strong>What it is:</strong> The noindex rule tells Google not to show a page in results [G] (C02-003.1; S-R1-023).</li>
+<li><strong>Mechanism:</strong> "There are two ways to implement <code>noindex</code>: as a <code>&lt;meta&gt;</code> tag and as an HTTP response header." [G] (C02-003.2; S-R1-023) Because a blocked page is not fetched, Google cannot see a noindex rule on a page that robots.txt blocks, so the page must stay crawlable [G] (C02-003.3; S-R1-016; S-R1-023).</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed; likely (page must stay crawlable)</li>
+<li><strong>What good looks like:</strong> Pages meant to rank carry no noindex rule [DM] (C02-003.4; house QA checklist v2.1 T1.4).</li>
+<li><strong>How to measure:</strong> No conflicting robots rule is sent in the HTTP header [DM] (C02-003.5; house QA checklist v2.1 T1.5).</li>
+<li><strong>QA check:</strong> T1.4; T1.5; AI1.3 (house QA sources)</li>
+<li><strong>How to act:</strong> Check the page source and the response header for noindex before release [DM] (C02-003.6; house QA checklist v2.1 T1.4). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: noindex can be set in robots.txt. "Specifying the <code>noindex</code> rule in the robots.txt file is not supported by Google." [G] (C02-003.7; S-R1-023)</li>
+<li><strong>Source ids:</strong> S-R1-023; S-R1-016</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-004-xml-sitemaps">C02-004 XML sitemaps</h3>
+<ul>
+<li><strong>What it is:</strong> A sitemap lists the addresses you want found; small, well-linked sites may not need one [G] (C02-004.1; S-R1-017).</li>
+<li><strong>Mechanism:</strong> Google says a small site may not need a sitemap [G] (C02-004.2; S-R1-017). "By small, we mean about 500 pages or fewer on your site." [G] (C02-004.3; S-R1-017) "Only pages that you think need to be in search results count toward this total." [G] (C02-004.4; S-R1-017) For canonical choice, a sitemap is "A weak signal that helps the URLs that are included in a sitemap become canonical." [G] (C02-004.5; S-R1-018) Google ignores the priority and changefreq values in a sitemap and uses lastmod only when it is consistently and verifiably accurate [G] (C02-004.11; S-R1-058). Every supported sitemap format is limited to 50MB uncompressed or 50,000 URLs per file [G] (C02-004.12; S-R1-058).</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Every page meant to rank is in the sitemap, and the sitemap returns 200 [DM] (C02-004.6; house QA checklist v2.1 T4.6). Dates in it are genuine [DM] (C02-004.7; house QA checklist v2.1 T4.7).</li>
+<li><strong>How to measure:</strong> "For Google Search specifically, keeping your sitemap up to date and checking the Page Indexing report regularly is adequate." [G] (C02-004.8; S-R1-044)</li>
+<li><strong>QA check:</strong> T4.6; T4.7; T4.8; T1.6 (house QA sources)</li>
+<li><strong>How to act:</strong> Name the sitemap in robots.txt [DM] (C02-004.9; house QA checklist v2.1 T4.8). Skill: seo-sitemap.</li>
+<li><strong>Myths and conflicts:</strong> Myth: a sitemap forces indexing. Google treats it as a weak signal only [G] (C02-004.10; S-R1-018). Myth: priority and changefreq values steer how often Google crawls a page; Google ignores both (C02-004.11). The size limits per sitemap file, first missing from the saved copy, are now confirmed (C02-004.12).</li>
+<li><strong>Source ids:</strong> S-R1-017; S-R1-018; S-R1-044; S-R1-058</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-005-canonical-addresses">C02-005 Canonical addresses</h3>
+<ul>
+<li><strong>What it is:</strong> The canonical is the one address Google keeps when several addresses show the same content [G] (C02-005.1; S-R1-006).</li>
+<li><strong>Mechanism:</strong> "The canonical is the page that may be shown in search results." [G] (C02-005.2; S-R1-006) A redirect is "A strong signal that the target of the redirect should become canonical." [G] (C02-005.3; S-R1-018) A rel=canonical link is "A strong signal that the specified URL should become canonical." [G] (C02-005.4; S-R1-018) "Keep in mind that these methods can stack and thus become more effective when combined." [G] (C02-005.5; S-R1-018)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Canonical tag, sitemap, internal links and redirects all point to the same address [DM] (C02-005.6; house QA checklist v2.1 T1.6).</li>
+<li><strong>How to measure:</strong> Each page has one canonical that points to itself [DM] (C02-005.7; house QA checklist v2.1 T1.3).</li>
+<li><strong>QA check:</strong> T1.3; T1.6; T1.7 (house QA sources)</li>
+<li><strong>How to act:</strong> After changes, allow time for re-evaluation; Google added "clarifications on re-evaluation time." [G] (C02-005.8; S-R1-001) Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: duplicate content is penalised. "Having duplicate content on your site is not a violation of our spam policies, but it can be a bad user experience and search engines might waste crawling resources on URLs that you don't even care about." [G] (C02-005.9; S-R1-007)</li>
+<li><strong>Source ids:</strong> S-R1-006; S-R1-018; S-R1-001; S-R1-007</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-006-redirects">C02-006 Redirects</h3>
+<ul>
+<li><strong>What it is:</strong> A redirect sends people and Google from an old address to a new one [G] (C02-006.1; S-R1-019).</li>
+<li><strong>Mechanism:</strong> "Permanent redirects: Show the new redirect target in search results." [G] (C02-006.2; S-R1-019) Of all methods, "a server side redirect has the highest chance of being interpreted correctly" [G] (C02-006.3; S-R1-019). "If server-side redirects aren't possible to implement on your platform, <code>meta refresh</code> redirects may be a viable alternative." [G] (C02-006.4; S-R1-019) "Use permanent redirects to tell Google that a redirected URL is a worse version than the URL it redirects to." [G] (C02-006.5; S-R1-018)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Moved pages use a server-side 301 or 308 [DM] (C02-006.6; house QA checklist v2.1 T1.11).</li>
+<li><strong>How to measure:</strong> No redirect chains [DM] (C02-006.7; house QA checklist v2.1 T1.10).</li>
+<li><strong>QA check:</strong> T1.10; T1.11 (house QA sources)</li>
+<li><strong>How to act:</strong> Map every old address to its closest new page before a relaunch [DM] (C02-006.8; house QA checklist v2.1 T1.11). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> No myth named. Temporary redirects keep the old address in results, so they suit short changes only [G] (C02-006.9; S-R1-019).</li>
+<li><strong>Source ids:</strong> S-R1-019; S-R1-018</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-007-status-codes-and-soft-404s">C02-007 Status codes and soft 404s</h3>
+<ul>
+<li><strong>What it is:</strong> The status code tells Google whether a page exists; an error page that returns 200 is a soft 404 [G] (C02-007.1; S-R1-025).</li>
+<li><strong>Mechanism:</strong> "A <code>soft 404</code> error is when a URL that returns a page telling the user that the page does not exist and also a <code>200 (success)</code> status code." [G] (C02-007.2; S-R1-025) "If the content suggests an error for Google Search, an empty page or an error message, Search Console will show a soft 404 error." [G] (C02-007.3; S-R1-043) "Blocking 404 URLs in robots.txt prevents Google from seeing the status code." [G] (C02-007.4; S-R1-025)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> "Return a <code>404</code> code when a page no longer exists." [G] (C02-007.5; S-R1-025)</li>
+<li><strong>How to measure:</strong> The custom error page itself returns 404 [DM] (C02-007.6; house QA checklist v2.1 T4.11).</li>
+<li><strong>QA check:</strong> T1.9; T4.11 (house QA sources)</li>
+<li><strong>How to act:</strong> Removed pages return a genuine 404 or 410 [DM] (C02-007.7; house QA checklist v2.1 T1.9). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> No myth named. Live pages need "The page works, meaning that Google receives an HTTP 200 (success) status code." [G] (C02-007.8; S-R1-053)</li>
+<li><strong>Source ids:</strong> S-R1-025; S-R1-043; S-R1-053</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-008-crawlable-links">C02-008 Crawlable links</h3>
+<ul>
+<li><strong>What it is:</strong> Google finds pages through ordinary HTML links [G] (C02-008.1; S-R1-024).</li>
+<li><strong>Mechanism:</strong> "Generally, Google can only crawl your link if it's an <code>&lt;a&gt;</code> HTML element (also known as anchor element) with an <code>href</code> attribute." [G] (C02-008.2; S-R1-024) "Most links in other formats won't be parsed and extracted by Google's crawlers." [G] (C02-008.3; S-R1-024) "Google uses links as a signal when determining the relevancy of pages and to find new pages to crawl." [G] (C02-008.4; S-R2-010)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> "Place anchor text between <code>&lt;a&gt;</code> elements that Google can crawl." [G] (C02-008.5; S-R1-024)</li>
+<li><strong>How to measure:</strong> Every internal link is a real link with an href [DM] (C02-008.6; house QA checklist v2.1 T2.5).</li>
+<li><strong>QA check:</strong> T2.5; T1.8; T4.12 (house QA sources)</li>
+<li><strong>How to act:</strong> Avoid script-only buttons for navigation; Google "can't reliably extract URLs from <code>&lt;a&gt;</code> elements that don't have an <code>href</code> attribute or other tags that perform as links because of script events." [G] (C02-008.7; S-R1-024) Skill: landingpage-built.</li>
+<li><strong>Myths and conflicts:</strong> Related: C07-003, C08-001.</li>
+<li><strong>Source ids:</strong> S-R1-024; S-R2-010</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-009-javascript-and-rendering">C02-009 JavaScript and rendering</h3>
+<ul>
+<li><strong>What it is:</strong> Google runs a page's JavaScript in a later step before indexing what it renders [G] (C02-009.1; S-R1-020).</li>
+<li><strong>Mechanism:</strong> "Googlebot queues pages for both crawling and rendering." [G] (C02-009.2; S-R1-020) "Googlebot queues all pages with a 200 HTTP status code for rendering, unless a robots" meta tag or header says not to index the page [G] (C02-009.3; S-R1-020).</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The main content is in the raw server response [DM] (C02-009.4; house QA checklist v2.1 T2.1).</li>
+<li><strong>How to measure:</strong> The rendered page matches the raw page [DM] (C02-009.5; house QA checklist v2.1 T2.2).</li>
+<li><strong>QA check:</strong> T2.1; T2.2; T2.3; T2.4 (house QA sources)</li>
+<li><strong>How to act:</strong> Never place main content in JavaScript only [DM] (C02-009.6; house page-build rule register LB1.6). Skill: landingpage-built.</li>
+<li><strong>Myths and conflicts:</strong> Related: C14-007 (AI crawlers that do not run JavaScript). Google itself renders JavaScript, but it says it is not obvious whether a page is waiting for crawling or for rendering [G] (C02-009.7; S-R1-020).</li>
+<li><strong>Source ids:</strong> S-R1-020</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-010-mobile-first-indexing">C02-010 Mobile-first indexing</h3>
+<ul>
+<li><strong>What it is:</strong> Google indexes and ranks the phone version of a page [G] (C02-010.1; S-R1-022).</li>
+<li><strong>Mechanism:</strong> "Google uses the mobile version of a site's content, crawled with the smartphone agent, for indexing and ranking." [G] (C02-010.2; S-R1-022) "However having the same content on the desktop and mobile version ensures that the two versions can rank for the same keywords." [G] (C02-010.3; S-R1-022)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The phone page carries the same content as the desktop page [DM] (C02-010.4; house QA checklist v2.1 T5.2).</li>
+<li><strong>How to measure:</strong> Compare the smartphone URL Inspection result with the desktop page [DM] (C02-010.5; house QA checklist v2.1 T5.2).</li>
+<li><strong>QA check:</strong> T5.1; T5.2 (house QA sources)</li>
+<li><strong>How to act:</strong> "Make sure that your mobile site contains the same content as your desktop site." [G] (C02-010.6; S-R1-022) Skill: landingpage-built.</li>
+<li><strong>Myths and conflicts:</strong> Myth: content hidden or removed on phones still counts as before. Google indexes the phone version; it also says "Make sure that your mobile and desktop sites have the same structured data." [G] (C02-010.7; S-R1-022)</li>
+<li><strong>Source ids:</strong> S-R1-022</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-011-hreflang">C02-011 hreflang</h3>
+<ul>
+<li><strong>What it is:</strong> hreflang links the language and country versions of a page [G] (C02-011.1; S-R1-021).</li>
+<li><strong>Mechanism:</strong> "Use <code>hreflang</code> to tell Google about the variations of your content, so that we can understand that these pages are localized variations of the same content." [G] (C02-011.2; S-R1-021) "If page X links to page Y, page Y must link back to page X." [G] (C02-011.3; S-R1-021) The x-default value names the fallback page for visitors whose language matches no version [G] (C02-011.4; S-R1-021).</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Links are two-way and the codes are valid [DM] (C02-011.5; house QA checklist v2.1 T4.3).</li>
+<li><strong>How to measure:</strong> An x-default is set where needed [DM] (C02-011.6; house QA checklist v2.1 T4.5).</li>
+<li><strong>QA check:</strong> T4.3; T4.4; T4.5; T1.7 (house QA sources)</li>
+<li><strong>How to act:</strong> hreflang and canonical point the same way [DM] (C02-011.7; house QA checklist v2.1 T1.7). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: hreflang tells Google the page language. "Google doesn't use <code>hreflang</code> or the HTML <code>lang</code> attribute to detect the language of a page; instead, we use algorithms to determine the language." [G] (C02-011.8; S-R1-021) Related: C17-007.</li>
+<li><strong>Source ids:</strong> S-R1-021</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-012-crawl-budget-and-crawl-myths">C02-012 Crawl budget and crawl myths</h3>
+<ul>
+<li><strong>What it is:</strong> Crawl budget matters for very large, fast-changing sites; smaller sites rarely need to manage it [G] (C02-012.1; S-R1-044).</li>
+<li><strong>Mechanism:</strong> "For Google Search specifically, keeping your sitemap up to date and checking the Page Indexing report regularly is adequate." [G] (C02-012.2; S-R1-044) Duplicate addresses cost crawling, since "search engines might waste crawling resources on URLs that you don't even care about." [G] (C02-012.3; S-R1-007)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The sitemap lists only pages meant to rank [DM] (C02-012.4; house QA checklist v2.1 T4.6).</li>
+<li><strong>How to measure:</strong> Check the Page Indexing report for pages that are found but not indexed [G] (C02-012.5; S-R1-044).</li>
+<li><strong>QA check:</strong> T4.6 (house QA sources)</li>
+<li><strong>How to act:</strong> Keep junk addresses (filters, tracking parameters) out of the sitemap [DM] (C02-012.6; house QA checklist v2.1 T4.6). Skill: seo-sitemap.</li>
+<li><strong>Myths and conflicts:</strong> Myth: more crawling means better rankings. Google lists "Crawling is a ranking factor in Google Search." among its crawling myths [G] (C02-012.7; S-R1-041).</li>
+<li><strong>Source ids:</strong> S-R1-044; S-R1-007; S-R1-041</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c02-013-url-structure">C02-013 URL structure</h3>
+<ul>
+<li><strong>What it is:</strong> Readable addresses help people and Google understand a page [G] (C02-013.1; S-R1-045).</li>
+<li><strong>Mechanism:</strong> "When possible, use readable words rather than long ID numbers in your URLs." [G] (C02-013.2; S-R1-045) Google recommends hyphens instead of underscores "as it helps users and search engines better identify concepts in the URL" [G] (C02-013.3; S-R1-045).</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed; weak (ranking lift)</li>
+<li><strong>What good looks like:</strong> Addresses are lowercase, hyphenated and readable [DM] (C02-013.4; house QA checklist v2.1 T4.1). Umlauts are handled in one consistent way [DM] (C02-013.5; house QA checklist v2.1 T4.2).</li>
+<li><strong>How to measure:</strong> The slug follows the house slug rule [DM] (C02-013.6; house page-build rule register FK1.4).</li>
+<li><strong>QA check:</strong> T4.1; T4.2 (house QA sources)</li>
+<li><strong>How to act:</strong> Fix the address before launch; changing it later needs redirects [G] (C02-013.7; S-R1-019). Skill: seo-sitemap.</li>
+<li><strong>Myths and conflicts:</strong> Conflict: the house playbook asks for the main keyword in the slug [DM] (C02-013.8; house ranking-criteria playbook B7). Google asks for readable words but documents no ranking lift from a keyword in the address [G] (C02-013.9; S-R1-045). Related: C04-006.</li>
+<li><strong>Source ids:</strong> S-R1-045; S-R1-019</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<footer class="doc">v0.2, 2026-12-06 · HTML twin of 02-crawling-indexing.md · built 06.12.2026 14:35</footer>
+</main>
+</div>
+<script>(function(){var links=[].slice.call(document.querySelectorAll('.rail a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+function mark(id){links.forEach(function(a){a.classList.toggle('on',a===map[id])});var a=map[id];if(a&&a.scrollIntoView){var r=a.getBoundingClientRect(),n=a.closest('.rail').getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)a.scrollIntoView({block:'nearest'})}}
+function pick(){var cur=heads[0];for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=120)cur=heads[i];else break}if(cur)mark(cur.id)}
+new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'}).observe(document.body);
+heads.forEach(function(h){new IntersectionObserver(pick,{rootMargin:'-0px 0px -70% 0px'}).observe(h)});pick();})();</script>
+</body>
+</html>

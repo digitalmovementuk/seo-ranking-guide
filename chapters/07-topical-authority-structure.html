@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>07 Topical authority and site structure (v0.1)</title>
+<style>:root{--ink:#1d1f21;--muted:#5b616b;--paper:#faf8f4;--card:#fff;--line:#e3dfd6;--accent:#1f5fbf;--tint:#eef3fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:120rem;margin:0 auto;padding:2.5rem 2.5rem 4rem;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3.5rem}
+.rail{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:.875rem;line-height:1.4;padding-right:.25rem}
+.rail p{margin:0 0 .6rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.rail li{margin:0;max-width:none}
+.rail a{display:block;padding:.28rem 0 .28rem .8rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.rail li.l3 a{padding-left:1.6rem;font-size:.8rem}
+.rail a:hover,.rail a:focus{color:var(--accent)}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+main{min-width:0}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:2rem}
+header.doc h1{margin:0 0 .5rem;max-width:90ch}
+.meta{margin:0;color:var(--muted);font-size:.875rem}
+.pill{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:.05rem .6rem;font-weight:600;margin-right:.4rem}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:2.1rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;scroll-margin-top:1rem}
+h3{font-size:1.18rem;margin:2.2rem 0 .5rem;scroll-margin-top:1rem}
+h4{font-size:1.02rem;margin:1.5rem 0 .4rem}
+p,li,dd,dt{max-width:90ch}
+p{margin:0 0 1rem}
+ul,ol{padding-left:1.3rem;margin:0 0 1rem}
+li{margin:.25rem 0}
+a{color:var(--accent)}
+strong{font-weight:650}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;overflow-x:auto;max-width:none;font-size:.86rem;line-height:1.5}
+pre code{border:0;padding:0;background:none;overflow-wrap:normal}
+blockquote{margin:0 0 1rem;padding:.6rem 1rem;border-left:3px solid var(--accent);background:var(--tint);max-width:90ch}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+.tbl{overflow:auto;max-height:calc(100vh - 4rem);margin:0 0 1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+td{min-width:7rem;max-width:60ch}
+th{position:sticky;top:0;z-index:1;background:#f3f0ea;font-weight:650;white-space:nowrap;box-shadow:inset 0 -1px 0 var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--tint)}
+footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1100px){.wrap{display:block;max-width:56rem;padding:2rem 1.5rem 3.5rem}.rail{display:none}.tbl{max-height:none}th{position:static}}
+@media (max-width:640px){body{font-size:18px}.wrap{padding:1.5rem 1rem 3rem}h1{font-size:1.6rem}h2{font-size:1.3rem;margin-top:2.25rem}td{min-width:6rem}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents"><p>Contents</p><ol><li class="l2"><a href="#in-plain-words">In plain words</a></li><li class="l3"><a href="#c07-001-site-focus-and-site-radius">C07-001 Site focus and site radius</a></li><li class="l3"><a href="#c07-002-site-level-authority-siteauthority">C07-002 Site-level authority (siteAuthority)</a></li><li class="l3"><a href="#c07-003-crawlable-internal-links-with-descriptive-link-text">C07-003 Crawlable internal links with descriptive link text</a></li><li class="l3"><a href="#c07-004-topic-clusters-and-hub-and-spoke-structure">C07-004 Topic clusters and hub-and-spoke structure</a></li><li class="l3"><a href="#c07-005-click-depth-and-closeness-to-the-home-page">C07-005 Click depth and closeness to the home page</a></li><li class="l3"><a href="#c07-006-site-level-quality-and-pruning-weak-pages">C07-006 Site-level quality and pruning weak pages</a></li><li class="l3"><a href="#c07-007-site-diversity-and-subdomains">C07-007 Site diversity and subdomains</a></li><li class="l3"><a href="#c07-008-exact-match-domains">C07-008 Exact-match domains</a></li><li class="l3"><a href="#c07-009-small-personal-site-promotion">C07-009 Small personal site promotion</a></li><li class="l3"><a href="#c07-010-new-sites-host-age-and-the-sandbox-claim">C07-010 New sites, host age and the "sandbox" claim</a></li></ol></nav>
+<main>
+<header class="doc"><h1>07 Topical authority and site structure</h1><p class="meta"><span class="pill">v0.1</span> · 2026-12-06 · Source: 07-topical-authority-structure.md</p></header>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Google judges whole websites as well as single pages. The leaked 2024 documentation shows site-wide scores for how focused a site is on one topic, for site authority and for site quality, but it never shows how much each score counts. Google's own documentation confirms the basics: pages must be linked with real links, and link text helps Google understand what a page is about. House rules on hubs, click depth and link counts are sensible practice, but they are not documented Google mechanisms. Keep each site focused on one subject area, link every page properly, and improve, merge or remove weak pages before adding more.</p>
+<p>How to read the grades: [G] Google documentation, <a href="patent">G</a> a Google patent, [LEAK] the 2024 Content Warehouse API leak, [T] court record, [S] named study, [V] vendor or analyst claim, [DM] house rule. A patent proves Google filed an idea, not that Google uses it, so patent-only criteria are rated weak or likely at most. Court page numbers for S-R2-001 are the court-filing (ECF) page numbers; a page check against the coordinator's numbering is still open.</p>
+<h3 id="c07-001-site-focus-and-site-radius">C07-001 Site focus and site radius</h3>
+<ul>
+<li><strong>What it is:</strong> How tightly a whole website sticks to one topic, and how far single pages wander from that core topic.</li>
+<li><strong>Mechanism:</strong> The leaked documentation lists siteFocusScore, a "Number denoting how much a site is focused on one topic" [LEAK] (C07-001.1; S-R2-005). It also lists siteRadius, "The measure of how far page_embeddings deviate from the site_embedding" [LEAK] (C07-001.2; S-R2-005). A leak analyst reads these as topic vectors for the whole site against which each page is compared [V] (C07-001.3; S-R2-007). The leak names attributes but "doesn’t show things like the weight of particular elements", so the size of the effect is unknown [LEAK] (C07-001.4; S-R2-020).</li>
+<li><strong>Strength:</strong> likely (the attributes exist; their use and weight are not shown).</li>
+<li><strong>What good looks like:</strong> One clear subject area per site. New pages extend the core topic. Content far outside it is left out or lives on a separate property with its own purpose.</li>
+<li><strong>How to measure:</strong> House check D6.6 (site focus). Practical test: sort all indexable URLs into topic clusters and report the share of URLs outside the core clusters.</li>
+<li><strong>How to act:</strong> seo-sitemap</li>
+<li><strong>Myths and conflicts:</strong> Myth: one good page can rank on any site, whatever else the site covers; the focus and radius attributes point the other way [LEAK] (C07-001.5; S-R2-005). Overclaim to avoid: "site focus is a proven ranking factor"; existence is shown, weight is not. House rule D6.6 is graded [LEAK], which matches, but it should be read as likely, not confirmed.</li>
+<li><strong>Source ids:</strong> S-R2-005; S-R2-007; S-R2-020</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-002-site-level-authority-siteauthority">C07-002 Site-level authority (siteAuthority)</h3>
+<ul>
+<li><strong>What it is:</strong> A site-wide authority value that Google computes internally.</li>
+<li><strong>Mechanism:</strong> The leak lists siteAuthority, "converted from quality_nsr.SiteAuthority, applied in Qstar" [LEAK] (C07-002.1; S-R2-004). A leak analyst quotes a Google search advocate saying "we don’t have website authority score" and argues the attribute contradicts that statement [V] (C07-002.2; S-R2-007). The court found that Google's "quality measures" are "constructed largely from sources other than user data", with PageRank as a key input [T] (C07-002.3; S-R2-001, ECF p.147). Google states that third-party tools "don't have access to our internal ranking data" [G] (C07-002.4; S-R1-008).</li>
+<li><strong>Strength:</strong> likely (the attribute exists; what feeds it is not documented).</li>
+<li><strong>What good looks like:</strong> Authority earned across the whole site: consistent content quality, links from trusted sites, real brand demand. Third-party scores are not used as stand-ins for it.</li>
+<li><strong>How to measure:</strong> No direct measure exists. House check D8.1 uses a referring-domain ratio as a proxy; treat it as a rough comparison only.</li>
+<li><strong>How to act:</strong> seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Conflict: Google's public denial of a site authority score versus the leak attribute. Conflict with house rule D8.1, which ties siteAuthority to a referring-domain ratio; the leak does not say what feeds siteAuthority. Myth: Domain Authority, Domain Rating or Authority Score equal Google's siteAuthority; they are vendor metrics (see C08-011).</li>
+<li><strong>Source ids:</strong> S-R2-004; S-R2-007; S-R2-001; S-R1-008</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-003-crawlable-internal-links-with-descriptive-link-text">C07-003 Crawlable internal links with descriptive link text</h3>
+<ul>
+<li><strong>What it is:</strong> Links between your own pages that Google can follow, with link text that says what the target page is about.</li>
+<li><strong>Mechanism:</strong> "Google uses links as a signal when determining the relevancy of pages and to find new pages to crawl." [G] (C07-003.1; S-R2-010). "Generally, Google can only crawl your link if it's an <code>&lt;a&gt;</code> HTML element (also known as <em>anchor element</em>) with an <code>href</code> attribute." [G] (C07-003.2; S-R2-010). Google says link text on internal links helps both people and Google make sense of a site [G] (C07-003.3; S-R2-010). For a linked image, Google uses the image's alt text as the link text [G] (C07-003.4; S-R2-010). In a 2025 study of one million results pages, internal inlinks correlated only weakly with top-20 positions (0.117) [S] (C07-003.5; S-R2-019).</li>
+<li><strong>Strength:</strong> confirmed (for discovery and understanding); the size of any direct ranking effect is weak.</li>
+<li><strong>What good looks like:</strong> Every indexable page is reachable through plain <code>&lt;a href&gt;</code> links. Link text names the target topic. No navigation that only works with scripts. Linked images carry alt text.</li>
+<li><strong>How to measure:</strong> House checks D6.1 and D6.4; also D21 (internal linking).</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> House rule D6.1 sets "at least 3 contextual internal links" [DM] (C07-003.6); Google gives no number, and the 2025 correlation is weak, so the threshold is a house working rule, not a Google rule. Myth: exact-match keyword link text on every internal link helps; Google asks for descriptive text, not repeated keywords (C07-003.3; S-R2-010).</li>
+<li><strong>Source ids:</strong> S-R2-010; S-R2-019</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-004-topic-clusters-and-hub-and-spoke-structure">C07-004 Topic clusters and hub-and-spoke structure</h3>
+<ul>
+<li><strong>What it is:</strong> Grouping pages by topic, with one hub page per topic that links to detailed pages (spokes) and is linked back from them.</li>
+<li><strong>Mechanism:</strong> Google says its systems use how pages link to each other "as a way to determine what pages are about" [G] (C07-004.1; S-R2-011). The leak's site focus and site radius attributes give an indirect reason to keep clusters on topic [LEAK] (C07-004.2; S-R2-005). Hub-and-spoke is a house rule, with a ban on near-duplicate fan-out pages [DM] (C07-004.3; house checks D6.3, C2.22).</li>
+<li><strong>Strength:</strong> weak (as a ranking mechanism); it is sound practice for crawling and understanding.</li>
+<li><strong>What good looks like:</strong> One hub per topic. Spokes link to the hub and to close siblings. Each spoke answers a distinct need; no near-copies that differ only by a keyword or place name.</li>
+<li><strong>How to measure:</strong> House checks D6.3 and C2.22.</li>
+<li><strong>How to act:</strong> geo-hub-matrix</li>
+<li><strong>Myths and conflicts:</strong> Myth: Google has a "topical authority score"; that is a vendor term. The closest leaked attributes are siteFocusScore and siteRadius (C07-001). Near-duplicate spokes risk the doorway line in Google's spam policies; see R1 chapter 13 and R4 chapter 11.</li>
+<li><strong>Source ids:</strong> S-R2-011; S-R2-005</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-005-click-depth-and-closeness-to-the-home-page">C07-005 Click depth and closeness to the home page</h3>
+<ul>
+<li><strong>What it is:</strong> How many clicks a page sits from the home page.</li>
+<li><strong>Mechanism:</strong> Google uses links to find new pages to crawl [G] (C07-005.1; S-R2-010). A leak analyst reports that "Every document has its homepage PageRank (the Nearest Seed version) associated with it." [LEAK] (C07-005.2; S-R2-007). The house rule caps click depth at 3, graded as a vendor claim [DM] (C07-005.3; house check D6.2).</li>
+<li><strong>Strength:</strong> weak.</li>
+<li><strong>What good looks like:</strong> Important pages sit a few clicks from the home page and are linked from the main navigation or a hub.</li>
+<li><strong>How to measure:</strong> House check D6.2.</li>
+<li><strong>How to act:</strong> seo-sitemap</li>
+<li><strong>Myths and conflicts:</strong> The limit of 3 clicks comes from vendors; Google publishes no number. The homepage PageRank attribute shows the home page's strength travels with each document, not that depth itself is scored.</li>
+<li><strong>Source ids:</strong> S-R2-010; S-R2-007</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-006-site-level-quality-and-pruning-weak-pages">C07-006 Site-level quality and pruning weak pages</h3>
+<ul>
+<li><strong>What it is:</strong> Google rates the quality of a site as a whole, so many weak pages can hold back the strong ones.</li>
+<li><strong>Mechanism:</strong> Google's helpful content system became part of its core ranking systems in March 2024, and the Panda system became part of core ranking in 2015 [G] (C07-006.1; S-R2-011). The leak lists pandaDemotion and babyPandaV2Demotion, a "New BabyPanda demotion, applied on top of Panda" [LEAK] (C07-006.2; S-R2-004). It also lists siteQualityStddev, an "Estimate of site's PQ rating stddev--spread of the page-level PQ ratings of a site" [LEAK] (C07-006.3; S-R2-009). A Google patent describes adjusting the scores of all pages in a group using counts of independent incoming links and of reference queries for that group <a href="patent">G</a> (C07-006.4; S-R2-014).</li>
+<li><strong>Strength:</strong> likely (site-level quality scoring exists); the benefit of deleting pages is weak.</li>
+<li><strong>What good looks like:</strong> Every indexable page has a clear purpose. Weak or overlapping pages are improved, merged with a redirect, or kept out of the index. Content is reviewed on a fixed cycle.</li>
+<li><strong>How to measure:</strong> No house check id. Practical test: share of indexable URLs with no search clicks and no internal purpose over 12 months.</li>
+<li><strong>How to act:</strong> seo-corpus-gate</li>
+<li><strong>Myths and conflicts:</strong> Myth: "deleting pages always lifts rankings". Google documents no such effect; the site-level signals only suggest weak pages can weigh on the whole site. Removing pages that earn links or visits can lose value.</li>
+<li><strong>Source ids:</strong> S-R2-011; S-R2-004; S-R2-009; S-R2-014</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-007-site-diversity-and-subdomains">C07-007 Site diversity and subdomains</h3>
+<ul>
+<li><strong>What it is:</strong> Google limits how many results one site gets in the top results.</li>
+<li><strong>Mechanism:</strong> Google says "we generally won't show more than two web page listings from the same site in our top results" [G] (C07-007.1; S-R2-011). It may show more than two when its systems judge that especially relevant for a search [G] (C07-007.2; S-R2-011). "Site diversity generally treats subdomains as part of a root domain." [G] (C07-007.3; S-R2-011). A leak commentator says the leak contradicts Google's denial "that subdomains are considered separately in rankings" [V] (C07-007.4; S-R2-020).</li>
+<li><strong>Strength:</strong> confirmed (for site diversity).</li>
+<li><strong>What good looks like:</strong> One strong page per search intent. One topic is not split across subdomains in the hope of extra listings.</li>
+<li><strong>How to measure:</strong> No house check id. Practical test: count own URLs in the top 10 for each target term.</li>
+<li><strong>How to act:</strong> seo-sitemap</li>
+<li><strong>Myths and conflicts:</strong> Conflict: Google treats subdomains as one site for diversity, while a leak commentator claims subdomains are assessed separately for ranking. Both can be true; the leak shows no weights.</li>
+<li><strong>Source ids:</strong> S-R2-011; S-R2-020</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-008-exact-match-domains">C07-008 Exact-match domains</h3>
+<ul>
+<li><strong>What it is:</strong> Domains made of the search term itself, such as a "best-plumber-city" style name.</li>
+<li><strong>Mechanism:</strong> Google says "our exact match domain system works to ensure we don't give too much credit for content hosted under domains designed to exactly match particular queries." [G] (C07-008.1; S-R2-011). The leak lists exactMatchDomainDemotion among compressed quality signals [LEAK] (C07-008.2; S-R2-004). A leak commentator describes "penalties for domain names that exactly match unbranded search queries" [V] (C07-008.3; S-R2-020).</li>
+<li><strong>Strength:</strong> confirmed.</li>
+<li><strong>What good looks like:</strong> A brandable domain. No expectation of extra credit from keywords in the domain.</li>
+<li><strong>How to measure:</strong> No house check id.</li>
+<li><strong>How to act:</strong> seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Myth: a keyword domain gives a ranking boost. Google documents the opposite.</li>
+<li><strong>Source ids:</strong> S-R2-011; S-R2-004; S-R2-020</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-009-small-personal-site-promotion">C07-009 Small personal site promotion</h3>
+<ul>
+<li><strong>What it is:</strong> A leaked score that appears to lift small personal sites.</li>
+<li><strong>Mechanism:</strong> The leak lists smallPersonalSite, a "Score of small personal site promotion go/promoting-personal-blogs-v1" [LEAK] (C07-009.1; S-R2-009). Its use and weight are not documented [LEAK] (C07-009.2; S-R2-020).</li>
+<li><strong>Strength:</strong> weak.</li>
+<li><strong>What good looks like:</strong> Nothing to do for business sites; it explains why some personal blogs rank above companies.</li>
+<li><strong>How to measure:</strong> No house check id.</li>
+<li><strong>How to act:</strong> seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> None recorded.</li>
+<li><strong>Source ids:</strong> S-R2-009; S-R2-020</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c07-010-new-sites-host-age-and-the-sandbox-claim">C07-010 New sites, host age and the "sandbox" claim</h3>
+<ul>
+<li><strong>What it is:</strong> The belief that new sites are held back for a period before they can rank.</li>
+<li><strong>Mechanism:</strong> A leak analyst reports an attribute hostAge used "to sandbox fresh spam in serving time" [LEAK] (C07-010.1; S-R2-007). The leak lists crapsNewHostSignals among compressed quality signals [LEAK] (C07-010.2; S-R2-004). A leak commentator lists Google's past denials "of a sandbox for newer websites" and denials "that a domain’s age is collected or considered" [V] (C07-010.3; S-R2-020). Data fields named in the court remedy record include "time that the URL was first seen" [T] (C07-010.4; S-R2-001).</li>
+<li><strong>Strength:</strong> weak (for a general sandbox on all new sites); likely that spam on fresh hosts is handled separately.</li>
+<li><strong>What good looks like:</strong> New sites publish real content and earn links steadily, and avoid spam patterns at launch such as bulk thin pages or bought links.</li>
+<li><strong>How to measure:</strong> No house check id.</li>
+<li><strong>How to act:</strong> seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Conflict: Google's denial of a sandbox versus the leaked hostAge attribute. Conflict with the house readiness framework, which says "new hosts are sandboxed [LEAK]"; the leaked wording limits the attribute to fresh spam, so the house line overstates it [DM] (C07-010.5).</li>
+<li><strong>Source ids:</strong> S-R2-007; S-R2-004; S-R2-020; S-R2-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<footer class="doc">v0.1, 2026-12-06 · HTML twin of 07-topical-authority-structure.md · built 06.12.2026 11:34</footer>
+</main>
+</div>
+<script>(function(){var links=[].slice.call(document.querySelectorAll('.rail a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+function mark(id){links.forEach(function(a){a.classList.toggle('on',a===map[id])});var a=map[id];if(a&&a.scrollIntoView){var r=a.getBoundingClientRect(),n=a.closest('.rail').getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)a.scrollIntoView({block:'nearest'})}}
+function pick(){var cur=heads[0];for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=120)cur=heads[i];else break}if(cur)mark(cur.id)}
+new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'}).observe(document.body);
+heads.forEach(function(h){new IntersectionObserver(pick,{rootMargin:'-0px 0px -70% 0px'}).observe(h)});pick();})();</script>
+</body>
+</html>

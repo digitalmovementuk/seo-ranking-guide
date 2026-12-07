@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>13 Spam policies, penalties and core updates (v0.2)</title>
+<style>:root{--ink:#1d1f21;--muted:#5b616b;--paper:#faf8f4;--card:#fff;--line:#e3dfd6;--accent:#1f5fbf;--tint:#eef3fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:120rem;margin:0 auto;padding:2.5rem 2.5rem 4rem;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3.5rem}
+.rail{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:.875rem;line-height:1.4;padding-right:.25rem}
+.rail p{margin:0 0 .6rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.rail li{margin:0;max-width:none}
+.rail a{display:block;padding:.28rem 0 .28rem .8rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.rail li.l3 a{padding-left:1.6rem;font-size:.8rem}
+.rail a:hover,.rail a:focus{color:var(--accent)}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+main{min-width:0}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:2rem}
+header.doc h1{margin:0 0 .5rem;max-width:90ch}
+.meta{margin:0;color:var(--muted);font-size:.875rem}
+.pill{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:.05rem .6rem;font-weight:600;margin-right:.4rem}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:2.1rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;scroll-margin-top:1rem}
+h3{font-size:1.18rem;margin:2.2rem 0 .5rem;scroll-margin-top:1rem}
+h4{font-size:1.02rem;margin:1.5rem 0 .4rem}
+p,li,dd,dt{max-width:90ch}
+p{margin:0 0 1rem}
+ul,ol{padding-left:1.3rem;margin:0 0 1rem}
+li{margin:.25rem 0}
+a{color:var(--accent)}
+strong{font-weight:650}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;overflow-x:auto;max-width:none;font-size:.86rem;line-height:1.5}
+pre code{border:0;padding:0;background:none;overflow-wrap:normal}
+blockquote{margin:0 0 1rem;padding:.6rem 1rem;border-left:3px solid var(--accent);background:var(--tint);max-width:90ch}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+.tbl{overflow:auto;max-height:calc(100vh - 4rem);margin:0 0 1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+td{min-width:7rem;max-width:60ch}
+th{position:sticky;top:0;z-index:1;background:#f3f0ea;font-weight:650;white-space:nowrap;box-shadow:inset 0 -1px 0 var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--tint)}
+footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1100px){.wrap{display:block;max-width:56rem;padding:2rem 1.5rem 3.5rem}.rail{display:none}.tbl{max-height:none}th{position:static}}
+@media (max-width:640px){body{font-size:18px}.wrap{padding:1.5rem 1rem 3rem}h1{font-size:1.6rem}h2{font-size:1.3rem;margin-top:2.25rem}td{min-width:6rem}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents"><p>Contents</p><ol><li class="l2"><a href="#in-plain-words">In plain words</a></li><li class="l3"><a href="#c13-001-spam-policies-and-automated-detection">C13-001 Spam policies and automated detection</a></li><li class="l3"><a href="#c13-002-scaled-content-abuse">C13-002 Scaled content abuse</a></li><li class="l3"><a href="#c13-003-site-reputation-abuse-and-the-eea-change">C13-003 Site reputation abuse and the EEA change</a></li><li class="l3"><a href="#c13-004-expired-domain-abuse">C13-004 Expired domain abuse</a></li><li class="l3"><a href="#c13-005-doorway-abuse">C13-005 Doorway abuse</a></li><li class="l3"><a href="#c13-006-keyword-stuffing-hidden-text-and-cloaking">C13-006 Keyword stuffing, hidden text and cloaking</a></li><li class="l3"><a href="#c13-007-back-button-hijacking">C13-007 Back-button hijacking</a></li><li class="l3"><a href="#c13-008-spam-policies-cover-ai-answers">C13-008 Spam policies cover AI answers</a></li><li class="l3"><a href="#c13-009-manual-actions-and-reconsideration">C13-009 Manual actions and reconsideration</a></li><li class="l3"><a href="#c13-010-demotion-after-legal-removal-requests">C13-010 Demotion after legal removal requests</a></li><li class="l3"><a href="#c13-011-update-cadence-20242026">C13-011 Update cadence 2024–2026</a></li></ol></nav>
+<main>
+<header class="doc"><h1>13 Spam policies, penalties and core updates</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 13-spam-updates.md</p></header>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Google's spam policies name the tactics it acts against, enforced by automated systems and by human reviewers. Since 2024 they cover scaled content, site reputation abuse and expired domain abuse, and in 2026 they added back-button hijacking and AI answers in Search. A manual action comes with a notice in Search Console; a drop after a core update does not, because it is not a penalty. This is documented in detail on Google's pages. What to do: never mass-produce thin pages, never host other people's content to borrow your rankings, test the back button, and check the Manual actions report after any sharp drop.</p>
+<p>How to read the grades: [G] Google documentation (Search Central, the Search Status Dashboard, web.dev, Google Search Help and Google Maps Help), [DM] house rule (house QA checklist v2.1, house ranking-criteria playbook, house page-build rule register). Other grades ([LEAK], [T], [S], [V], [L]) belong to other chapters. Strength: confirmed means Google states it plainly; likely means it follows from documented mechanics; weak means thin or indirect evidence; myth means Google's own pages contradict it. Sources S-R1-050 to S-R1-055 were first read from text copies of Google pages fetched on 2026-12-05; all six were re-read live in Claude in Chrome on 2026-12-06 and still match (the live read of S-R1-050 is saved as S-R1-059).</p>
+<h3 id="c13-001-spam-policies-and-automated-detection">C13-001 Spam policies and automated detection</h3>
+<ul>
+<li><strong>What it is:</strong> Google's spam policies list the practices that can lower or remove a site, found mostly by automated systems [G] (C13-001.1; S-R1-002).</li>
+<li><strong>Mechanism:</strong> "We employ a range of spam detection systems, including SpamBrain, to deal with content and behaviors that violate our spam policies." [G] (C13-001.2; S-R1-005) "Our policies cover common spam practices, but Google may act against any type of spam practices we detect." [G] (C13-001.3; S-R1-002) "The spam policies detail the behaviors and tactics that can lead to a page or an entire site being ranked lower or completely omitted from Google Search." [G] (C13-001.4; S-R1-042) "Yes, Discover is a part of Google Search and our spam policies apply to Discover as well." [G] (C13-001.5; S-R1-002)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> No cloaking or hidden content [DM] (C13-001.6; house QA checklist v2.1 C1.16).</li>
+<li><strong>How to measure:</strong> No doorway pages [DM] (C13-001.7; house QA checklist v2.1 C1.9).</li>
+<li><strong>QA check:</strong> C1.9; C1.10; C1.11; C1.16 (house QA sources)</li>
+<li><strong>How to act:</strong> Check every page for copied content [DM] (C13-001.8; house QA checklist v2.1 C1.10) and keyword stuffing [DM] (C13-001.9; house QA checklist v2.1 C1.11). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> No myth named.</li>
+<li><strong>Source ids:</strong> S-R1-002; S-R1-005; S-R1-042</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-002-scaled-content-abuse">C13-002 Scaled content abuse</h3>
+<ul>
+<li><strong>What it is:</strong> Producing many pages mainly to rank, by any method, is spam [G] (C13-002.1; S-R1-002).</li>
+<li><strong>Mechanism:</strong> "Scaled content abuse is when many pages are generated for the primary purpose of manipulating search rankings and not helping users." [G] (C13-002.2; S-R1-002) It applies "no matter whether content is produced through automation, human efforts, or some combination of human" and automated processes [G] (C13-002.3; S-R1-012). "If you're using generative AI content on your website, make sure your work meets the standards of the Search Essentials and our spam policies." [G] (C13-002.4; S-R1-051)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> No thin, templated pages [DM] (C13-002.5; house QA checklist v2.1 C1.8) and no near-duplicates [DM] (C13-002.6; house QA checklist v2.1 C2.22).</li>
+<li><strong>How to measure:</strong> Compare templated pages for real differences in substance [DM] (C13-002.7; house QA checklist v2.1 C1.8).</li>
+<li><strong>QA check:</strong> C1.8; C2.22 (house QA sources)</li>
+<li><strong>How to act:</strong> Block any page batch whose pages differ only by a place or keyword [DM] (C13-002.8; house QA checklist v2.1 C1.8). Skill: seo-corpus-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: the policy targets AI only. It covers human and automated production alike [G] (C13-002.9; S-R1-012). Related: C11-004, C11-005.</li>
+<li><strong>Source ids:</strong> S-R1-002; S-R1-012; S-R1-051</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-003-site-reputation-abuse-and-the-eea-change">C13-003 Site reputation abuse and the EEA change</h3>
+<ul>
+<li><strong>What it is:</strong> Hosting third-party pages to exploit a site's ranking signals is spam; since 30 August 2026 its manual actions no longer apply for searchers inside the EEA [G] (C13-003.1; S-R1-010).</li>
+<li><strong>Mechanism:</strong> "Site reputation abuse is when third-party pages are published with little or no first-party oversight or involvement, where the purpose is to manipulate Search rankings by taking advantage of the first-party site's ranking signals." [G] (C13-003.2; S-R1-012) "Beginning August 30, manual actions applied under our site reputation policy will have a different effect for those searching in the EEA than outside of it." [G] (C13-003.3; S-R1-010) "For users inside the EEA, the impact of the manual action won't apply." [G] (C13-003.4; S-R1-010) "As before, the rest of the site won't be affected." [G] (C13-003.5; S-R1-010) "The affected section of the site may be separated in our systems so that, over time, it ranks independently from the rest of the site." [G] (C13-003.6; S-R1-010)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> No third-party content without first-party oversight [G] (C13-003.7; S-R1-012).</li>
+<li><strong>How to measure:</strong> Review any section written or run by outsiders [G] (C13-003.8; S-R1-012).</li>
+<li><strong>QA check:</strong> none in the house QA sources</li>
+<li><strong>How to act:</strong> Do not host partner or guest content to borrow the site's rankings [G] (C13-003.9; S-R1-012). Skill: seo-corpus-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: the EEA change makes the practice safe. The policy now says such pages "will no longer be demoted or subject to any kind of manual penalty in search results shown to users in the EEA." [G] (C13-003.10; S-R1-002) The section may still be separated and rank on its own, and the practice still counts against searches outside the EEA [G] (C13-003.11; S-R1-010). Google made the change after discussion with the European Commission [G] (C13-003.12; S-R1-010).</li>
+<li><strong>Source ids:</strong> S-R1-010; S-R1-012; S-R1-002</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-004-expired-domain-abuse">C13-004 Expired domain abuse</h3>
+<ul>
+<li><strong>What it is:</strong> Buying an expired domain to use its old reputation for low-value content is spam [G] (C13-004.1; S-R1-012).</li>
+<li><strong>Mechanism:</strong> "Expired domain abuse is where an expired domain name is purchased and repurposed primarily to manipulate Search rankings by hosting content that provides little to no value to users." [G] (C13-004.2; S-R1-012) "Expired domain abuse isn't something people accidentally do." [G] (C13-004.3; S-R1-012)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Any bought domain is used for a real, related purpose [G] (C13-004.4; S-R1-012).</li>
+<li><strong>How to measure:</strong> Check the history of any domain before buying it [G] (C13-004.5; S-R1-039).</li>
+<li><strong>QA check:</strong> none in the house QA sources</li>
+<li><strong>How to act:</strong> Check the Manual actions report for any newly acquired domain; Google addresses the case "If you recently bought a site that violated our spam policies before you owned it" [G] (C13-004.6; S-R1-039). Skill: seo_readiness.</li>
+<li><strong>Myths and conflicts:</strong> No myth named. Related: C04-006, C07-008.</li>
+<li><strong>Source ids:</strong> S-R1-012; S-R1-039</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-005-doorway-abuse">C13-005 Doorway abuse</h3>
+<ul>
+<li><strong>What it is:</strong> Pages built to rank for many similar searches that funnel visitors elsewhere are doorways [G] (C13-005.1; S-R1-002).</li>
+<li><strong>Mechanism:</strong> "Doorway abuse is when sites or pages are created to rank for specific, similar search queries." [G] (C13-005.2; S-R1-002) Examples include "Having multiple domain names or pages targeted at specific regions or cities that funnel users to one" page [G] (C13-005.3; S-R1-002).</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> No doorway pages [DM] (C13-005.4; house QA checklist v2.1 C1.9).</li>
+<li><strong>How to measure:</strong> Each location page has its own substance [DM] (C13-005.5; house QA checklist v2.1 C1.8).</li>
+<li><strong>QA check:</strong> C1.8; C1.9 (house QA sources)</li>
+<li><strong>How to act:</strong> Approve location pages only where the place changes the answer [DM] (C13-005.6; house QA checklist v2.1 C1.9). Skill: geo-hub-matrix.</li>
+<li><strong>Myths and conflicts:</strong> No myth named. Related: C11-004.</li>
+<li><strong>Source ids:</strong> S-R1-002</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-006-keyword-stuffing-hidden-text-and-cloaking">C13-006 Keyword stuffing, hidden text and cloaking</h3>
+<ul>
+<li><strong>What it is:</strong> Hidden text, hidden links and showing different content to Google and visitors are spam [G] (C13-006.1; S-R1-002).</li>
+<li><strong>Mechanism:</strong> "Hidden text or link abuse is the practice of placing content on a page in a way solely to manipulate search engines and not to be easily viewable by human visitors." [G] (C13-006.2; S-R1-002) "Cloaking refers to the practice of presenting different content to users and search engines with the intent to manipulate search rankings and mislead users." [G] (C13-006.3; S-R1-002)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The same content goes to AI crawlers as to visitors [DM] (C13-006.4; house QA checklist v2.1 AI2.9), with no cloaking [DM] (C13-006.5; house QA checklist v2.1 C1.16).</li>
+<li><strong>How to measure:</strong> Compare what a crawler receives with what a visitor sees [DM] (C13-006.6; house QA checklist v2.1 C1.16).</li>
+<li><strong>QA check:</strong> C1.16; C1.11; AI2.9 (house QA sources)</li>
+<li><strong>How to act:</strong> Check for keyword stuffing before release [DM] (C13-006.7; house QA checklist v2.1 C1.11). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> No myth named. Related: C04-005.</li>
+<li><strong>Source ids:</strong> S-R1-002</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-007-back-button-hijacking">C13-007 Back-button hijacking</h3>
+<ul>
+<li><strong>What it is:</strong> Since 15 June 2026, stopping visitors from using the back button is a spam policy breach [G] (C13-007.1; S-R1-011).</li>
+<li><strong>Mechanism:</strong> "It occurs when a site interferes with a user's browser navigation and prevents them from using their back button to immediately get back to the page they came from." [G] (C13-007.2; S-R1-011) "To give site owners time to make any needed changes, we're publishing this policy two months in advance of enforcement on June 15, 2026." [G] (C13-007.3; S-R1-011) "We only take action on pages that exhibit back button hijacking behavior." [G] (C13-007.4; S-R1-002)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The back button always returns to the previous page [G] (C13-007.5; S-R1-011).</li>
+<li><strong>How to measure:</strong> Test the back button on phone and desktop, including after pop-ups [G] (C13-007.6; S-R1-011).</li>
+<li><strong>QA check:</strong> none in the house QA sources</li>
+<li><strong>How to act:</strong> Add a back-button test to the release check; the house checklist has no such check yet [G] (C13-007.7; S-R1-011). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> No myth named.</li>
+<li><strong>Source ids:</strong> S-R1-011; S-R1-002</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-008-spam-policies-cover-ai-answers">C13-008 Spam policies cover AI answers</h3>
+<ul>
+<li><strong>What it is:</strong> Google's spam policies also apply to its AI answers in Search [G] (C13-008.1; S-R1-001).</li>
+<li><strong>Mechanism:</strong> Google "Clarified that our spam policies also apply to generative AI responses in Google Search." [G] (C13-008.2; S-R1-001)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The same content goes to AI crawlers as to visitors [DM] (C13-008.3; house QA checklist v2.1 AI2.9).</li>
+<li><strong>How to measure:</strong> Compare what AI crawlers receive with what visitors see [DM] (C13-008.4; house QA checklist v2.1 AI2.9).</li>
+<li><strong>QA check:</strong> AI2.9 (house QA sources)</li>
+<li><strong>How to act:</strong> Treat tricks aimed at AI answers as spam [G] (C13-008.5; S-R1-001). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> Myth: tricks aimed at AI answers fall outside the spam rules. Google says the rules apply there too [G] (C13-008.6; S-R1-001). In the same update Google "Added a note to the AI optimization guide clarifying Google Search's usage of llms.txt files." [G] (C13-008.7; S-R1-001) Related: C14-001, C14-015.</li>
+<li><strong>Source ids:</strong> S-R1-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-009-manual-actions-and-reconsideration">C13-009 Manual actions and reconsideration</h3>
+<ul>
+<li><strong>What it is:</strong> A manual action comes with a notice; after fixing, the owner asks for review [G] (C13-009.1; S-R1-039).</li>
+<li><strong>Mechanism:</strong> "If your site is affected by a manual action, we will notify you in the Manual actions report and in the Search Console message center." [G] (C13-009.2; S-R1-039) "In your reconsideration request, describe your fixes." [G] (C13-009.3; S-R1-039) "Most reconsideration reviews can take several days or weeks, although in some cases, such as link-related reconsideration requests, it may take longer than usual to review your request." [G] (C13-009.4; S-R1-039) Google "Clarified that Google may use spam report submissions to take manual action against violations." [G] (C13-009.5; S-R1-001)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> The Manual actions report is checked after any sharp drop [G] (C13-009.6; S-R1-039).</li>
+<li><strong>How to measure:</strong> Read the Manual actions report and the message center [G] (C13-009.7; S-R1-039).</li>
+<li><strong>QA check:</strong> none in the house QA sources</li>
+<li><strong>How to act:</strong> No notice means no manual action; look at core updates and content instead [G] (C13-009.8; S-R1-039). Skill: seo_readiness.</li>
+<li><strong>Myths and conflicts:</strong> Myth: every drop is a penalty. Manual actions come with a notice [G] (C13-009.9; S-R1-039). Related: C01-005.</li>
+<li><strong>Source ids:</strong> S-R1-039; S-R1-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-010-demotion-after-legal-removal-requests">C13-010 Demotion after legal removal requests</h3>
+<ul>
+<li><strong>What it is:</strong> Many valid legal removal requests against a site can demote its other pages [G] (C13-010.1; S-R1-002).</li>
+<li><strong>Mechanism:</strong> "When we receive a significant volume of valid copyright removal requests involving a given site, we are able to use that to demote other content from the site in our results." [G] (C13-010.2; S-R1-002) "We apply similar demotion signals to complaints involving defamation, counterfeit goods, and court-ordered removals." [G] (C13-010.3; S-R1-002) "If we process a significant volume of such removals involving a particular site, we use that as a signal to improve our results." [G] (C13-010.4; S-R1-005)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> No copied content [DM] (C13-010.5; house QA checklist v2.1 C1.10).</li>
+<li><strong>How to measure:</strong> Check text and images for rights before release [DM] (C13-010.6; house QA checklist v2.1 C1.10).</li>
+<li><strong>QA check:</strong> C1.10 (house QA sources)</li>
+<li><strong>How to act:</strong> Use only own or licensed text and images [DM] (C13-010.7; house QA checklist v2.1 C1.10). Skill: seo-page-qa-gate.</li>
+<li><strong>Myths and conflicts:</strong> No myth named.</li>
+<li><strong>Source ids:</strong> S-R1-002; S-R1-005</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c13-011-update-cadence-20242026">C13-011 Update cadence 2024–2026</h3>
+<ul>
+<li><strong>What it is:</strong> Google ships several core and spam updates a year; rankings move between them too [G] (C13-011.1; S-R1-055).</li>
+<li><strong>Mechanism:</strong> The Search Status Dashboard lists core updates in December 2025 and March, May and November 2026, spam updates in March, June, August and September 2026, and a Discover update in February 2026 [G] (C13-011.2; S-R1-055). The November 2026 core update started on 10 November and took 13 days and 20 hours [G] (C13-011.3; S-R1-040). A December 2026 core update started on 24 November 2026 and was still running when read [G] (C13-011.4; S-R1-055). The 2024 policies began with "Today, we're announcing three new spam policies against bad practices we've seen grow in popularity: expired domain abuse, scaled content abuse, and site reputation abuse." [G] (C13-011.5; S-R1-012)</li>
+<li><strong>Grade:</strong> [G]</li>
+<li><strong>Strength:</strong> confirmed</li>
+<li><strong>What good looks like:</strong> Changes are judged against the update calendar [G] (C13-011.6; S-R1-046).</li>
+<li><strong>How to measure:</strong> "We post about notable improvements to our systems on our list of ranking updates page; check it to see if there's anything that's applicable to your site." [G] (C13-011.7; S-R1-046)</li>
+<li><strong>QA check:</strong> none in the house QA sources</li>
+<li><strong>How to act:</strong> Note update dates next to traffic charts [G] (C13-011.8; S-R1-055). Skill: seo_readiness.</li>
+<li><strong>Myths and conflicts:</strong> Myth: rankings stay still between announced updates. "We're continually making updates to our search algorithms, including smaller core updates." [G] (C13-011.9; S-R1-004)</li>
+<li><strong>Source ids:</strong> S-R1-055; S-R1-040; S-R1-012; S-R1-046; S-R1-004</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<footer class="doc">v0.2, 2026-12-06 · HTML twin of 13-spam-updates.md · built 06.12.2026 14:35</footer>
+</main>
+</div>
+<script>(function(){var links=[].slice.call(document.querySelectorAll('.rail a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+function mark(id){links.forEach(function(a){a.classList.toggle('on',a===map[id])});var a=map[id];if(a&&a.scrollIntoView){var r=a.getBoundingClientRect(),n=a.closest('.rail').getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)a.scrollIntoView({block:'nearest'})}}
+function pick(){var cur=heads[0];for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=120)cur=heads[i];else break}if(cur)mark(cur.id)}
+new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'}).observe(document.body);
+heads.forEach(function(h){new IntersectionObserver(pick,{rootMargin:'-0px 0px -70% 0px'}).observe(h)});pick();})();</script>
+</body>
+</html>

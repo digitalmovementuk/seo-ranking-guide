@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>10 User-behaviour signals (v0.2)</title>
+<style>:root{--ink:#1d1f21;--muted:#5b616b;--paper:#faf8f4;--card:#fff;--line:#e3dfd6;--accent:#1f5fbf;--tint:#eef3fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:120rem;margin:0 auto;padding:2.5rem 2.5rem 4rem;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:3.5rem}
+.rail{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:.875rem;line-height:1.4;padding-right:.25rem}
+.rail p{margin:0 0 .6rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.rail ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.rail li{margin:0;max-width:none}
+.rail a{display:block;padding:.28rem 0 .28rem .8rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.rail li.l3 a{padding-left:1.6rem;font-size:.8rem}
+.rail a:hover,.rail a:focus{color:var(--accent)}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+main{min-width:0}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:2rem}
+header.doc h1{margin:0 0 .5rem;max-width:90ch}
+.meta{margin:0;color:var(--muted);font-size:.875rem}
+.pill{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:.05rem .6rem;font-weight:600;margin-right:.4rem}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:2.1rem}
+h2{font-size:1.5rem;margin:3rem 0 .8rem;padding-top:.5rem;scroll-margin-top:1rem}
+h3{font-size:1.18rem;margin:2.2rem 0 .5rem;scroll-margin-top:1rem}
+h4{font-size:1.02rem;margin:1.5rem 0 .4rem}
+p,li,dd,dt{max-width:90ch}
+p{margin:0 0 1rem}
+ul,ol{padding-left:1.3rem;margin:0 0 1rem}
+li{margin:.25rem 0}
+a{color:var(--accent)}
+strong{font-weight:650}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;overflow-x:auto;max-width:none;font-size:.86rem;line-height:1.5}
+pre code{border:0;padding:0;background:none;overflow-wrap:normal}
+blockquote{margin:0 0 1rem;padding:.6rem 1rem;border-left:3px solid var(--accent);background:var(--tint);max-width:90ch}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+.tbl{overflow:auto;max-height:calc(100vh - 4rem);margin:0 0 1.5rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+td{min-width:7rem;max-width:60ch}
+th{position:sticky;top:0;z-index:1;background:#f3f0ea;font-weight:650;white-space:nowrap;box-shadow:inset 0 -1px 0 var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--tint)}
+footer.doc{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1100px){.wrap{display:block;max-width:56rem;padding:2rem 1.5rem 3.5rem}.rail{display:none}.tbl{max-height:none}th{position:static}}
+@media (max-width:640px){body{font-size:18px}.wrap{padding:1.5rem 1rem 3rem}h1{font-size:1.6rem}h2{font-size:1.3rem;margin-top:2.25rem}td{min-width:6rem}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Contents"><p>Contents</p><ol><li class="l2"><a href="#in-plain-words">In plain words</a></li><li class="l3"><a href="#c10-001-navboost-13-months-of-click-and-query-data">C10-001 NavBoost: 13 months of click-and-query data</a></li><li class="l3"><a href="#c10-002-glue-clicks-hovers-and-time-on-the-results-page">C10-002 Glue: clicks, hovers and time on the results page</a></li><li class="l3"><a href="#c10-003-good-clicks-bad-clicks-and-last-longest-clicks">C10-003 Good clicks, bad clicks and last longest clicks</a></li><li class="l3"><a href="#c10-004-googles-own-statement-aggregated-anonymised-interaction-data">C10-004 Google's own statement: aggregated, anonymised interaction data</a></li><li class="l3"><a href="#c10-005-rankembed-search-logs-plus-quality-rater-scores">C10-005 RankEmbed: search logs plus quality-rater scores</a></li><li class="l3"><a href="#c10-006-chrome-browser-data">C10-006 Chrome browser data</a></li><li class="l3"><a href="#c10-007-titles-that-match-the-query-and-earn-the-click">C10-007 Titles that match the query and earn the click</a></li><li class="l3"><a href="#c10-008-myth-faking-clicks-or-click-through-rate-works">C10-008 Myth: faking clicks or click-through rate works</a></li><li class="l3"><a href="#c10-009-myth-google-does-not-use-clicks">C10-009 Myth: "Google does not use clicks"</a></li></ol></nav>
+<main>
+<header class="doc"><h1>10 User-behaviour signals</h1><p class="meta"><span class="pill">v0.2</span> · 2026-12-06 · Source: 10-user-behaviour-signals.md</p></header>
+<h2 id="in-plain-words">In plain words</h2>
+<p>Google uses what searchers do with its results. The 2025 court record confirms that Google's NavBoost ranking system runs on 13 months of click-and-query data, and that Google logs clicks, hovers and time spent on the results page. Google's own explanation of search now says it uses aggregated, anonymised interaction data to judge relevance. For years Google staff denied that clicks were used, so treat older denials as out of date. Faking clicks breaks Google's rules and the leaked documents show filters against it. The useful work is to win the click honestly with clear titles and snippets and to answer the search well enough that people do not go back to the results.</p>
+<p>How to read the grades: [G] Google documentation, <a href="patent">G</a> a Google patent, [LEAK] the 2024 Content Warehouse API leak, [T] court record, [S] named study, [V] vendor or analyst claim, [DM] house rule. A patent proves Google filed an idea, not that Google uses it, so patent-backed points are rated weak or likely at most. Court page numbers for S-R2-001 are court-filing (ECF) page numbers; a page check is still open. Quotes from S-R2-012 were served in Italian; the English wording here is our own translation.</p>
+<h3 id="c10-001-navboost-13-months-of-click-and-query-data">C10-001 NavBoost: 13 months of click-and-query data</h3>
+<ul>
+<li><strong>What it is:</strong> A Google ranking system that remembers which results searchers clicked for which queries.</li>
+<li><strong>Mechanism:</strong> The court found that "NavBoost, one of Google’s core ranking models, runs on 13 months of Google click-and-query data" and that this equals over 17.5 years of Bing data [T] (C10-001.1; S-R2-001, ECF p.93). It describes Navboost as "a “memorization system” that aggregates click-and-query data about the web results delivered to the SERP" [T] (C10-001.2; S-R2-001, ECF p.157). A leak analyst reports testimony that Navboost "historically used a rolling 18 months of click data" before the switch to 13 months [V] (C10-001.3; S-R2-007). The 2024 liability opinion says Navboost pairs queries and documents by memorising user click data, and that Google trained it on 18 months of user data before 2017 and on 13 months since [T] (C10-001.5; S-R2-024). The 2025 remedies opinion puts the scale of Google's user data at the equivalent of over 17.5 years of Bing data [T] (C10-001.6; S-R2-026).</li>
+<li><strong>Strength:</strong> confirmed.</li>
+<li><strong>What good looks like:</strong> Pages that searchers choose and stay on, for the queries they target, over many months.</li>
+<li><strong>How to measure:</strong> House checks D8.5 and A5 (title and snippet click-through). Track clicks, impressions and click-through rate per query in Search Console over 13 months.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Conflict: long-standing public denials by Google staff that clicks are used for ranking (C10-009) versus the court record. House framework line 26 (clicks, long clicks and pogo-sticking over a 13-month window, graded [T] and [LEAK]) matches the court record on clicks and 13 months [DM] (C10-001.4). The liability opinion itself gives the 18-month figure before 2017 and 13 months since (C10-001.5).</li>
+<li><strong>Source ids:</strong> S-R2-001; S-R2-007; S-R2-024; S-R2-026</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-002-glue-clicks-hovers-and-time-on-the-results-page">C10-002 Glue: clicks, hovers and time on the results page</h3>
+<ul>
+<li><strong>What it is:</strong> Google's log of how people interact with the whole results page, including features beyond the ten blue links.</li>
+<li><strong>Mechanism:</strong> The court calls Glue "essentially a “super query log” that collects a raft of data about a query and the user’s interaction with the response" [T] (C10-002.1; S-R2-001, ECF p.157). Glue data includes "SERP interaction information, such as clicks, hovers, and duration on the SERP" [T] (C10-002.2; S-R2-001, ECF p.157). The court lists user-interaction data such as "how long a user hovers over a link, and whether the user clicks back from a web page and how quickly" [T] (C10-002.3; S-R2-001, ECF p.156).</li>
+<li><strong>Strength:</strong> confirmed.</li>
+<li><strong>What good looks like:</strong> Results that people choose and do not quickly leave to go back to the results page.</li>
+<li><strong>How to measure:</strong> House check A5. Proxy: engaged sessions and return-to-search behaviour in site analytics.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Myth: "bounce rate in a site's own analytics is a ranking factor". The court record describes Google's own results-page logs (C10-002.2); no source read here shows Google using a site's analytics data.</li>
+<li><strong>Source ids:</strong> S-R2-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-003-good-clicks-bad-clicks-and-last-longest-clicks">C10-003 Good clicks, bad clicks and last longest clicks</h3>
+<ul>
+<li><strong>What it is:</strong> The click types named in the leaked documentation.</li>
+<li><strong>Mechanism:</strong> The leak's click-signals model lists goodClicks, badClicks, lastLongestClicks, impressions and unsquashed variants [LEAK] (C10-003.1; S-R2-006). It lists unicornClicks, "The subset of clicks that are associated with an event from a Unicorn user" [LEAK] (C10-003.2; S-R2-006). A leak analyst writes: "They also store which result had the longest click during the session." and notes that the documentation has no feature called "dwell time" [V] (C10-003.3; S-R2-007).</li>
+<li><strong>Strength:</strong> likely (the fields exist; definitions of good and bad clicks are not shown).</li>
+<li><strong>What good looks like:</strong> The page is the last result people need: it answers the search fully, so they stop searching.</li>
+<li><strong>How to measure:</strong> No house check id; see A5 for click-through rate.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Overclaim to avoid: a fixed "dwell time" threshold. No source gives one.</li>
+<li><strong>Source ids:</strong> S-R2-006; S-R2-007</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-004-googles-own-statement-aggregated-anonymised-interaction-data">C10-004 Google's own statement: aggregated, anonymised interaction data</h3>
+<ul>
+<li><strong>What it is:</strong> Google's public explanation of how it uses interaction data.</li>
+<li><strong>Mechanism:</strong> Google says it uses aggregated and anonymised interaction data to assess whether search results are relevant to queries [G] (C10-004.1; S-R2-012, own translation). It says it turns this data into signals that help its machine-learned systems better estimate relevance [G] (C10-004.2; S-R2-012, own translation). The English page says Google also uses aggregated and anonymised interaction data to assess whether search results are relevant to queries [G] (C10-004.3; S-R2-021).</li>
+<li><strong>Strength:</strong> confirmed.</li>
+<li><strong>What good looks like:</strong> As C10-001.</li>
+<li><strong>How to measure:</strong> House check A5.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> None recorded. The English version of this page was read on 2026-12-06 (C10-004.3).</li>
+<li><strong>Source ids:</strong> S-R2-012; S-R2-021</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-005-rankembed-search-logs-plus-quality-rater-scores">C10-005 RankEmbed: search logs plus quality-rater scores</h3>
+<ul>
+<li><strong>What it is:</strong> Google's deep-learning ranking models trained on search logs and human rater scores.</li>
+<li><strong>Mechanism:</strong> "RankEmbed and its later iteration RankEmbedBERT are ranking models that rely on two main sources of data" — a share of 70 days of search logs, plus scores from human raters that Google uses to measure the quality of organic results [T] (C10-005.1; S-R2-001, ECF p.158). The court record also states that Google's FastSearch, used to ground AI answers, "is based on RankEmbed signals" [T] (C10-005.2; S-R2-001, ECF p.38).</li>
+<li><strong>Strength:</strong> confirmed.</li>
+<li><strong>What good looks like:</strong> Pages that both satisfy searchers and would score well against Google's rater guidelines (see R1 chapter 6).</li>
+<li><strong>How to measure:</strong> No house check id.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Myth: "quality raters have nothing to do with rankings". The court record shows rater scores are one of two training inputs for RankEmbed (C10-005.1). FastSearch detail belongs to R3 chapter 14.</li>
+<li><strong>Source ids:</strong> S-R2-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-006-chrome-browser-data">C10-006 Chrome browser data</h3>
+<ul>
+<li><strong>What it is:</strong> Whether visits recorded by the Chrome browser feed Google's rankings.</li>
+<li><strong>Mechanism:</strong> The court cites exhibits showing a popularity signal that "uses Chrome data" [T] (C10-006.1; S-R2-001, ECF p.148). It adds that "the court can say no more, as Plaintiffs offered no testimony on the matter" [T] (C10-006.2; S-R2-001, ECF p.148). The leak lists chromeInTotal, "Site-level Chrome views", among site quality data [LEAK] (C10-006.3; S-R2-009). A leak analyst quotes a former Google spokesman: "We don't use anything from Chrome for Ranking" [V] (C10-006.4; S-R2-007). Interview notes with H.J. Kim, shown at trial, describe a popularity signal that uses Chrome data; its name is redacted [T] (C10-006.5; S-R2-025). The 2025 remedies opinion mentions interaction data from Chrome visits but says no more about how it is used [T] (C10-006.6; S-R2-026).</li>
+<li><strong>Strength:</strong> likely (Chrome data appears in exhibits and leak attributes; the court record is thin).</li>
+<li><strong>What good looks like:</strong> Real visits from many sources, not only from Google search.</li>
+<li><strong>How to measure:</strong> No house check id.</li>
+<li><strong>How to act:</strong> seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Conflict: past Google statements that Chrome data is not used for ranking versus court exhibits and the leak attribute.</li>
+<li><strong>Source ids:</strong> S-R2-001; S-R2-009; S-R2-007; S-R2-025; S-R2-026</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-007-titles-that-match-the-query-and-earn-the-click">C10-007 Titles that match the query and earn the click</h3>
+<ul>
+<li><strong>What it is:</strong> How well titles match searches, and the click-through they earn.</li>
+<li><strong>Mechanism:</strong> The leak lists titlematchScore, "Titlematch score of the site, a signal that tells how well titles are matching user queries" [LEAK] (C10-007.1; S-R2-009). Click-and-query data from the results page feeds NavBoost and Glue [T] (C10-007.2; S-R2-001, ECF p.157).</li>
+<li><strong>Strength:</strong> likely.</li>
+<li><strong>What good looks like:</strong> Titles that say plainly what the page answers, use the searcher's words, and match the page content.</li>
+<li><strong>How to measure:</strong> House check A5 (title and snippet click-through).</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Overclaim to avoid: clickbait titles. Clicks that end in a quick return to the results page are recorded too (C10-002.3).</li>
+<li><strong>Source ids:</strong> S-R2-009; S-R2-001</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-008-myth-faking-clicks-or-click-through-rate-works">C10-008 Myth: faking clicks or click-through rate works</h3>
+<ul>
+<li><strong>What it is:</strong> Buying or automating searches and clicks to lift a page.</li>
+<li><strong>Mechanism:</strong> Google's spam policies define machine-generated traffic as "the practice of sending automated queries to Google" and say such activities violate its spam policies [G] (C10-008.1; S-R1-002). The leak shows click data kept in squashed and unsquashed forms [LEAK] (C10-008.2; S-R2-006). A leak analyst cites a Google patent defining squashing as "a function that prevents one large signal from dominating the others" [V] (C10-008.3; S-R2-007).</li>
+<li><strong>Strength:</strong> myth.</li>
+<li><strong>What good looks like:</strong> No click or search buying; growth in clicks from real searchers only.</li>
+<li><strong>How to measure:</strong> No house check id.</li>
+<li><strong>How to act:</strong> seo_readiness</li>
+<li><strong>Myths and conflicts:</strong> Myth named: click manipulation as a lasting tactic. Clicks matter (C10-001), but faking them breaks policy and the leaked data structures show dampening.</li>
+<li><strong>Source ids:</strong> S-R1-002; S-R2-006; S-R2-007</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<h3 id="c10-009-myth-google-does-not-use-clicks">C10-009 Myth: "Google does not use clicks"</h3>
+<ul>
+<li><strong>What it is:</strong> The long-repeated claim that clicks and click-through rate play no part in ranking.</li>
+<li><strong>Mechanism:</strong> A leak analyst records a Google analyst's past comment that "dwell time, CTR, whatever Fishkin’s new theory is, those are generally made up crap" [V] (C10-009.1; S-R2-007). The leak's publisher lists Google's "repeated denial" that click-centric user signals are used [V] (C10-009.2; S-R2-020). After the leak, a Google spokesperson said: "We would caution against making inaccurate assumptions about Search based on out-of-context, outdated, or incomplete information" [G] (C10-009.3; S-R2-003). The court record shows NavBoost runs on 13 months of click-and-query data [T] (C10-009.4; S-R2-001, ECF p.93). The 2024 liability opinion states that Navboost pairs queries and documents by memorising user click data [T] (C10-009.5; S-R2-024).</li>
+<li><strong>Strength:</strong> myth.</li>
+<li><strong>What good looks like:</strong> Plans that treat earning and keeping the click as part of ranking work.</li>
+<li><strong>How to measure:</strong> No house check id.</li>
+<li><strong>How to act:</strong> seo-page-qa-gate</li>
+<li><strong>Myths and conflicts:</strong> Conflict: Google public statements versus sworn testimony and the leak. The court record is the stronger source.</li>
+<li><strong>Source ids:</strong> S-R2-007; S-R2-020; S-R2-003; S-R2-001; S-R2-024</li>
+<li><strong>Last checked:</strong> 2026-12-06</li>
+</ul>
+<footer class="doc">v0.2, 2026-12-06 · HTML twin of 10-user-behaviour-signals.md · built 06.12.2026 14:35</footer>
+</main>
+</div>
+<script>(function(){var links=[].slice.call(document.querySelectorAll('.rail a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+function mark(id){links.forEach(function(a){a.classList.toggle('on',a===map[id])});var a=map[id];if(a&&a.scrollIntoView){var r=a.getBoundingClientRect(),n=a.closest('.rail').getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)a.scrollIntoView({block:'nearest'})}}
+function pick(){var cur=heads[0];for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=120)cur=heads[i];else break}if(cur)mark(cur.id)}
+new IntersectionObserver(pick,{rootMargin:'0px 0px -60% 0px'}).observe(document.body);
+heads.forEach(function(h){new IntersectionObserver(pick,{rootMargin:'-0px 0px -70% 0px'}).observe(h)});pick();})();</script>
+</body>
+</html>
